@@ -5,31 +5,28 @@ from typing import Dict, List
 
 
 class Node:
-    def __init__(self, path: str, name: str) -> None:
-        self.path = path
+    def __init__(self, depth: int, name: str) -> None:
+        self.depth = depth
         self.name = name
         self.children = {}
 
     def __getitem__(self, name: str) -> "Node":
         if name not in self.children:
-            if self.path:
-                path = f"{self.path}{name}/"
-            else:
-                path = f"{name}/"
-            self.children[name] = Node(path, name)
+            self.children[name] = Node(self.depth + 1, name)
         return self.children[name]
 
 
     def generate_markdown(self) -> List[str]:
-        path = self.path.strip("/")
-        depth = path.count("/")
-        lines = [depth * "  " + f"* [{self.name}]({path})"]
+        if self.depth >= 0:
+            lines = [self.depth * "  " + f"* [{self.name}]({self.name})"]
+        else:
+            lines = []
         for subfolder in self.children.values():
             lines += subfolder.generate_markdown()
         return lines
 
 
-root = Node("", "")
+root = Node(-1, "")
 
 
 for path in glob.glob("**/*.md", recursive=True):
@@ -44,6 +41,6 @@ for path in glob.glob("**/*.md", recursive=True):
 
 
 print("* [Home](Home)")
-lines = root.generate_markdown()[1:]
+lines = root.generate_markdown()
 for line in lines:
     print(line)
