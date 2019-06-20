@@ -1,22 +1,18 @@
-1.  <span>[ZIPKIN](index.html)</span>
-2.  <span>[Home](Home_91554412.html)</span>
-3.  <span>[Feature Tracking](Feature-Tracking_93323891.html)</span>
+## Overview
 
-<span id="title-text"> ZIPKIN : Timestamps in shared spans </span>
-==================================================================
+*The following document is archived because reporting Zipkin v1 spans is a deprecated practice*
 
-Created by <span class="author"> Adrian Cole</span>, last modified by <span class="editor"> Bas van Beek</span> on Nov 27, 2018
 
 Span.timestamp is problematic when misreported, or never reported. This issue will track known active zipkin libraries towards effective timestamp practice.
 
-Summary of timestamp and duration logic
----------------------------------------
+## Summary of timestamp and duration logic
+From http://zipkin.io/pages/instrumenting.html, the simplest logic for v1 format is:
 
-From <a href="http://zipkin.io/pages/instrumenting.html" class="uri" class="external-link">http://zipkin.io/pages/instrumenting.html</a>, the simplest logic for v1 format is:
-
-    unless (logging "sr" in an shared span) {
-     set Span.timestamp and duration (both in microseconds)
-    }
+```
+unless (logging "sr" in an shared span) {
+ set Span.timestamp and duration (both in microseconds)
+}
+```
 
 When a server joins a span from incoming headers, it is sharing the span with
 the client (who generated the headers). In that case, the server shouldn't
@@ -29,129 +25,26 @@ sure indexing and duration queries work best.
 *Note* v2 format includes a shared flag which is used to help with this problem
 in v2 format, you always set timestamp and duration.
 
-Status
-------
+## Status
 
 Here are the status options for Span.timestamp/duration:
-
--   unsupported: the library never sets Span.timestamp/duration
--   always: the library sets Span.timestamp/duration even when it shouldn't
--   supported: the library sets Span.timestamp/duration only when it should
+* unsupported: the library never sets Span.timestamp/duration
+* always: the library sets Span.timestamp/duration even when it shouldn't
+* supported: the library sets Span.timestamp/duration only when it should
 
 This is a list of zipkin libraries and their status in supporting Span.timestamp/duration
 
-<table>
-<thead>
-<tr class="header">
-<th>library</th>
-<th>version</th>
-<th>status</th>
-<th>notes</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><a href="https://github.com/openzipkin/zipkin-js" class="external-link">zipkin-js</a></td>
-<td>0.4+</td>
-<td>supported</td>
-<td><br />
-</td>
-</tr>
-<tr class="even">
-<td><a href="https://github.com/Yelp/py_zipkin" class="external-link">py_zipkin</a></td>
-<td>0.5+</td>
-<td>supported</td>
-<td><br />
-</td>
-</tr>
-<tr class="odd">
-<td><a href="https://github.com/openzipkin/brave" class="external-link">brave</a></td>
-<td>3.13+</td>
-<td>supported</td>
-<td><br />
-</td>
-</tr>
-<tr class="even">
-<td><a href="https://github.com/spring-cloud/spring-cloud-sleuth" class="external-link">spring-cloud-sleuth</a></td>
-<td>1.0.11+</td>
-<td>supported</td>
-<td><br />
-</td>
-</tr>
-<tr class="odd">
-<td><a href="https://github.com/twitter/finagle" class="external-link">finagle</a></td>
-<td>versions <a href="https://github.com/openzipkin/zipkin-finagle/issues/10" class="external-link">supporting zipkin-finagle</a></td>
-<td>supported</td>
-<td>At the current time, zipkin-finagle must be used in order to report timestamps properly</td>
-</tr>
-<tr class="even">
-<td><a href="https://github.com/openzipkin/zipkin-ruby" class="external-link">zipkin-ruby</a></td>
-<td>0.12+</td>
-<td>supported</td>
-<td><br />
-</td>
-</tr>
-<tr class="odd">
-<td><a href="https://github.com/mdsol/Medidata.ZipkinTracerModule" class="external-link">ZipkinTracerModule</a></td>
-<td><br />
-</td>
-<td><br />
-</td>
-<td><br />
-</td>
-</tr>
-<tr class="even">
-<td><a href="https://github.com/openzipkin/zipkin-go" class="external-link">zipkin-go</a></td>
-<td>0.1+</td>
-<td>supported</td>
-<td>v2 only implementation, always sets timestamp and duration, honors shared flag</td>
-</tr>
-<tr class="odd">
-<td><a href="https://github.com/openzipkin/zipkin-go-opentracing" class="external-link">zipkin-go-opentracing</a></td>
-<td>0.2.1+</td>
-<td>supported</td>
-<td><br />
-</td>
-</tr>
-<tr class="even">
-<td><a href="https://github.com/criteo/zipkin4net" class="external-link">zipkin4net</a></td>
-<td>0.3+</td>
-<td>supported</td>
-<td><br />
-</td>
-</tr>
-<tr class="odd">
-<td><a href="https://github.com/levkhomich/akka-tracing" class="external-link">akka-tracing</a></td>
-<td><br />
-</td>
-<td><br />
-</td>
-<td><br />
-</td>
-</tr>
-<tr class="even">
-<td><a href="https://github.com/Nike-Inc/wingtips" class="external-link">wingtips</a></td>
-<td><br />
-</td>
-<td><br />
-</td>
-<td><br />
-</td>
-</tr>
-<tr class="odd">
-<td><a href="https://github.com/uber/jaeger-client-java" class="external-link">jaeger</a></td>
-<td><br />
-</td>
-<td><br />
-</td>
-<td><br />
-</td>
-</tr>
-</tbody>
-</table>
-
-See <a href="https://github.com/openzipkin/openzipkin.github.io/pull/46" class="external-link">#46</a>
-
-Document generated by Confluence on Jun 18, 2019 18:50
-
-[Atlassian](http://www.atlassian.com/)
+| library | version | status | notes |
+| --- | --- | --- | --- |
+| [zipkin-js](https://github.com/openzipkin/zipkin-js) | 0.4+ | supported | |
+| [py_zipkin](https://github.com/Yelp/py_zipkin) | 0.5+ | supported | |
+| [brave](https://github.com/openzipkin/brave) | 3.13+ | supported | |
+| [spring-cloud-sleuth](https://github.com/spring-cloud/spring-cloud-sleuth) | 1.0.11+ | supported | |
+| [finagle](https://github.com/twitter/finagle) | versions [supporting zipkin-finagle](https://github.com/openzipkin/zipkin-finagle/issues/10) | supported | At the current time, zipkin-finagle must be used in order to report timestamps properly |
+| [zipkin-ruby](https://github.com/openzipkin/zipkin-ruby)  | 0.12+ | supported | |
+| [ZipkinTracerModule](https://github.com/mdsol/Medidata.ZipkinTracerModule) | | | |
+| [zipkin-go-opentracing](https://github.com/openzipkin/zipkin-go-opentracing) | 0.2.1+ | supported | |
+| [zipkin4net](https://github.com/criteo/zipkin4net) | 0.3+ | supported | |
+| [akka-tracing](https://github.com/levkhomich/akka-tracing) | | | |
+| [wingtips](https://github.com/Nike-Inc/wingtips) | | | |
+| [jaeger](https://github.com/uber/jaeger-client-java) | | | |
