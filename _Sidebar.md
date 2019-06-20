@@ -48,6 +48,5 @@
   * [2019-04-17-UX-workshop-and-Lens-GA-planning-at-LINE-Fukuoka](2019-04-17-UX-workshop-and-Lens-GA-planning-at-LINE-Fukuoka)
   * [2019-05-19-Zipkin-Pow-wow-Sitges](2019-05-19-Zipkin-Pow-wow-Sitges)
   * [Workshop-Template](Workshop-Template)
-* [Zipkin-Apache-Incubator-Proposal](Zipkin-Apache-Incubator-Proposal)
 * [Archived](Archived)
   * [Zipkin v1 instrumentation: Timestamps in shared spans](Timestamps-in-shared-spans)
