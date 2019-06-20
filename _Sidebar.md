@@ -49,4 +49,3 @@
   * [2019-05-19-Zipkin-Pow-wow-Sitges](2019-05-19-Zipkin-Pow-wow-Sitges)
   * [Workshop-Template](Workshop-Template)
 * [Archived](Archived)
-  * [Zipkin v1 instrumentation: Timestamps in shared spans](Timestamps-in-shared-spans)
