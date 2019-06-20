@@ -50,4 +50,4 @@
   * [Workshop-Template](Workshop-Template)
 * [Zipkin-Apache-Incubator-Proposal](Zipkin-Apache-Incubator-Proposal)
 * [Archived](Archived)
-  * [Timestamps-in-shared-spans](Timestamps-in-shared-spans)
+  * [Zipkin v1 instrumentation: Timestamps in shared spans](Timestamps-in-shared-spans)
