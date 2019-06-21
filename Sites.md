@@ -1,50 +1,21 @@
-1.  <span>[ZIPKIN](index.html)</span>
-2.  <span>[Home](Home_91554412.html)</span>
-
-<span id="title-text"> ZIPKIN : Sites </span>
-=============================================
-
-Created by <span class="author"> Raja Sundaram Ganesan</span>, last modified by <span class="editor"> Daniel</span> on Feb 12, 2019
-
 Zipkin is a community of mostly site owners. By that we mean end users who run Zipkin as a part of additional roles in their company. These documents are created by site owners, so that you can benefit from experience. While sites are all different, there are patterns and certainly it helps to know others' experience in real life.
 
 Sites listed here use Zipkin technology in instrumentation, formats or backend. For example, some sites use tools like zipkin-php or zipkin-go to collect data, but export it to Google Stackdriver for analysis and visualization. Others use our data format in their tracing pipeline which gathers data from Zipkin tools, alternative or legacy internal ones. Some use Zipkin backends, but other agent technology, such as SkyWalking to gather it. By sharing real life setups, you can ideally understand the different approaches that coexist to solve the problem of tracing.
 
-Index
------
+## Sites
 
-[Ascend Money (TrueMoney)](95651348.html) - <span style="color: rgb(0,0,0);">Ascend Money is an <span style="color: rgb(0,0,0);">ASEAN</span> regional FinTech organization<span style="color: rgb(0,0,0);">. Its </span><span style="color: rgb(0,0,0);">tracing team operates from Bangkok.</span></span>
+  * [Ascend Money (TrueMoney)](Ascend-Money-TrueMoney) is an ASEAN regional FinTech organization. Its tracing team operates from Bangkok.
+  * [Hotels.com](Hotels.com) is part of the Expedia Group and is a website for booking hotel rooms online. It's tracing team operates from London.
+  * [Infostellar (StellarStation)](Infostellar-StellarStation) is a space communications infrastructure firm. Its tracing team operates from Tokyo.
+  * [LINE](LINE) is an instant messaging platform. Its tracing team operates from Tokyo.
+  * [Medidata](Medidata) is the largest provider of software for clinical trials.
+  * [Netflix](Netflix) is a video streaming service. Its tracing team operates from the Silicon Valley.
+  * [SoundCloud](SoundCloud) is the world’s largest music and audio platform. Its tracing team operates from Berlin.
+  * [Typeform](Typeform) is a SaaS for online form building and online surveys. Its tracing team operates from Barcelona.
+  * [Tyro Payments](Tyro) is an Australian fintech focused on serving small-to-medium enterprises with innovative solutions. Its tracing team operates from Sydney.
 
-<span style="color: rgb(0,0,0);"><span style="color: rgb(0,0,0);">[Hotels.com](Hotels.com_103090190.html) - Hotels.com is part of the Expedia Group and is a website for booking hotel rooms online. It's tracing team operates from London.
-</span></span>
+## Adding a new site
 
-<span style="color: rgb(0,0,0);"><span style="color: rgb(0,0,0);">[Infostellar (StellarStation)](95655004.html) - is a space communications infrastructure firm. Its tracing team operates from Tokyo.
-</span></span>
+If you are a Zipkin site owner and want to share your setup. Please look at the [Site Template](Site-Template). You may not have access to add a new wiki here, so contact someone on [gitter](https://gitter.im/openzipkin/zipkin) if that's the case. Once you have your site document, please add it to the index in alphabetical order.
 
-<span style="color: rgb(0,0,0);">[LINE](LINE_95652454.html) - LINE is an instant messaging platform<span style="color: rgb(0,0,0);">. Its </span><span style="color: rgb(0,0,0);">tracing team operates from </span>Tokyo.</span>
-
-<span style="color: rgb(0,0,0);">[Medidata](Medidata_97551164.html) - Medidata is the largest provider of software for clinical trials.
-</span>
-
-<span style="color: rgb(0,0,0);">[Netflix](Netflix_95653383.html) - Netflix is a video streaming service<span style="color: rgb(0,0,0);">. Its </span><span style="color: rgb(0,0,0);">tracing team operates from </span>the Silicon Valley.</span>
-
-<span style="color: rgb(0,0,0);">[SoundCloud](SoundCloud_95651833.html) - The<span style="color: rgb(51,51,51);"> world’s largest music and audio platform.</span><span style="color: rgb(0,0,0);"> Its </span><span style="color: rgb(0,0,0);">tracing team operates from </span>Berlin.</span>
-
-<span style="color: rgb(0,0,0);">[Typeform](Typeform_95651871.html) - Typeform is a SaaS for online form building and online surveys<span style="color: rgb(0,0,0);">. Its </span><span style="color: rgb(0,0,0);">tracing team operates from </span>Barcelona.</span>
-
-<span style="color: rgb(0,0,0);">[Tyro](Tyro_97550516.html) -</span><span style="color: rgb(0,0,0);"> Tyro Payments is an Australian fintech focused on serving small-to-medium enterprises with innovative solutions.</span><span style="color: rgb(0,0,0);"> Its tracing team operates from Sydney.
-</span>
-
-<span style="color: rgb(0,0,0);">
-</span>
-
-Adding a new site
------------------
-
-If you are a Zipkin site owner and want to share your setup. Please look at the [Site Template](https://cwiki.apache.org/confluence/display/ZIPKIN/Site+Template). You may not have access to add a new wiki here, so contact someone on <a href="https://gitter.im/openzipkin/zipkin" class="external-link">gitter</a> if that's the case. Once you have your site document, please add it to the index in alphabetical order.
-
-Historical note: we formerly cataloged sites in a <a href="https://drive.google.com/drive/u/1/folders/0B0tSnQT3uGdAflJLdEFhVzl6dEtrN0tPOFhmclFpOFJ5a01nZnFZaXdxdUJ2TUJfOGxhWUE" class="external-link">google drive folder</a>, but recognize google drive is not accessible everywhere, for example, in China. We've asked folks to re-create their content here so watch for updates.
-
-Document generated by Confluence on Jun 18, 2019 18:50
-
-[Atlassian](http://www.atlassian.com/)
+Historical note: we formerly cataloged sites in a [google drive folder](https://drive.google.com/drive/u/1/folders/0B0tSnQT3uGdAflJLdEFhVzl6dEtrN0tPOFhmclFpOFJ5a01nZnFZaXdxdUJ2TUJfOGxhWUE), but recognize google drive is not accessible everywhere, for example, in China. We've asked folks to re-create their content here so watch for updates.
