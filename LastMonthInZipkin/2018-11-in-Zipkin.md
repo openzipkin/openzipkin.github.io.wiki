@@ -1,40 +1,21 @@
-1.  <span>[ZIPKIN](index.html)</span>
-2.  <span>[Home](Home_91554412.html)</span>
-3.  <span>[LastMonthInZipkin](LastMonthInZipkin_97553078.html)</span>
+We've had a lot of work in the last month. As a reminder, what's mentioned here are highlights, not a comprehensive release notes. For more details refer to the repositories or ask on [gitter](https://gitter.im/openzipkin/zipkin).
 
-<span id="title-text"> ZIPKIN : 2018-11 in Zipkin </span>
-=========================================================
+Notably, we are working towards a [[new UI|2018-12-03-Founding-the-new-UI]], called "Lens" contributed by LINE. Among other things, this will support [site-specific tags](https://github.com/openzipkin/zipkin/issues/2236), which is a way for folks to customize search and presentation with auto-completed tags (such as environment name). We are considering a number of new features, please [search for UI enhancements](https://github.com/openzipkin/zipkin/issues?utf8=%E2%9C%93&amp;q=is%3Aissue+is%3Aopen+label%3Aui+label%3Aenhancement) and comment on things you like.
 
-Created by <span class="author"> Adrian Cole</span>, last modified on Dec 05, 2018
+There's also a significant amount of work on Kafka Streams. This includes better [fidelity on the java side](https://github.com/openzipkin/brave/pull/833) even though there are still no instrumentation hooks to hide trace handling. Also, there is an experimental replacement for the service dependencies spark job written in [Kafka Streams](https://github.com/sysco-middleware/zipkin-dependencies-streaming).
 
-We've had a lot of work in the last month. As a reminder, what's mentioned here are highlights, not a comprehensive release notes. For more details refer to the repositories or ask on <a href="https://gitter.im/openzipkin/zipkin" class="external-link">gitter</a>.
+You may have noticed our [[site documents|Sites]] grew significantly, even some sites mentioning which tags they use on a daily basis. We also added [example traces](https://github.com/openzipkin/zipkin/tree/master/zipkin-lens/testdata) for use in testing the UI and also asking routine questions people have about trace data.
 
-Notably, we are working towards a [new UI](https://cwiki.apache.org/confluence/display/ZIPKIN/2018-12-03+Founding+the+new+UI), called "Lens" contributed by LINE. Among other things, this will support <a href="https://github.com/openzipkin/zipkin/issues/2236" class="external-link">site-specific tags</a>, which is a way for folks to customize search and presentation with auto-completed tags (such as environment name). We are considering a number of new features, please <a href="https://github.com/openzipkin/zipkin/issues?utf8=%E2%9C%93&amp;q=is%3Aissue+is%3Aopen+label%3Aui+label%3Aenhancement" class="external-link">search for UI enhancements</a> and comment on things you like.
+We are likely to attic [zipkin-azure](https://github.com/openzipkin/zipkin-azure) as no one has completed transports, nor updated it for library skew in upstream microsoft libraries. This is an alternative to moving it to Apache as we don't want to move unhealthy code there.
 
-There's also a significant amount of work on Kafka Streams. This includes better <a href="https://github.com/openzipkin/brave/pull/833" class="external-link">fidelity on the java side</a> even though there are still no instrumentation hooks to hide trace handling. Also, there is an experimental replacement for the service dependencies spark job written in <a href="https://github.com/sysco-middleware/zipkin-dependencies-streaming" class="external-link">Kafka Streams</a>.
-
-You may have noticed our [site documents](https://cwiki.apache.org/confluence/display/ZIPKIN/Sites) grew significantly, even some sites mentioning which tags they use on a daily basis. We also added <a href="https://github.com/openzipkin/zipkin/tree/master/zipkin-ui/testdata" class="external-link">example traces</a> for use in testing the UI and also asking routine questions people have about trace data.
-
-We are likely to attic <a href="https://github.com/openzipkin/zipkin-azure" class="external-link">zipkin-azure</a> as no one has completed transports, nor updated it for library skew in upstream microsoft libraries. This is an alternative to moving it to Apache as we don't want to move unhealthy code there.
-
-On the Apache side, we have a new mentor, <a href="https://github.com/wu-sheng" class="external-link">Sheng Wu</a>, who will help us as we transition towards ASF releases. We have quite a lot of progress made on IP clearance and expect to migrate repositories when that's complete, possibly in December.
+On the Apache side, we have a new mentor, [Sheng Wu](https://github.com/wu-sheng), who will help us as we transition towards ASF releases. We have quite a lot of progress made on IP clearance and expect to migrate repositories when that's complete, possibly in December.
 
 Here's a quick round of notable updates, broken down by repo.
 
-<a href="https://github.com/openzipkin/brave" class="external-link">brave</a> (our java library) is working on a rate-limited sampler to help control trace volume. It will be out in the next release.
-
-<a href="https://github.com/Yelp/py_zipkin/pulse/monthly" class="external-link">py_zipkin</a> added a library to support conversions between v1 and v2 formats.
-
-<a href="https://github.com/openzipkin/zipkin" class="external-link">zipkin</a> 2.11.11 is out with JRE 11 support and a lot of UI refactoring in preparation for "project lens".
-
-<a href="https://github.com/openzipkin/zipkin-aws" class="external-link">zipkin-aws</a> will soon have SDK v2 support
-
-<a href="https://github.com/openzipkin/zipkin-gcp" class="external-link">zipkin-gcp</a> has better support for google trace headers
-
-<a href="https://github.com/openzipkin/zipkin-go" class="external-link">zipkin-go</a> added go modules support, protobuf encoding and gRPC instrumentation.
-
-<a href="https://github.com/openzipkin/zipkin-js" class="external-link">zipkin-js</a> added superagent and gRPC instrumentation, dropped node.js 4, and looks forward towards a 1.0 release in Typescript.
-
-Document generated by Confluence on Jun 18, 2019 18:50
-
-[Atlassian](http://www.atlassian.com/)
+ * [brave](https://github.com/openzipkin/brave) (our java library) is working on a rate-limited sampler to help control trace volume. It will be out in the next release.
+ * [py_zipkin](https://github.com/Yelp/py_zipkin/pulse/monthly) added a library to support conversions between v1 and v2 formats.
+ * [zipkin](https://github.com/openzipkin/zipkin) 2.11.11 is out with JRE 11 support and a lot of UI refactoring in preparation for "project lens".
+ * [zipkin-aws](https://github.com/openzipkin/zipkin-aws) will soon have SDK v2 support
+ * [zipkin-gcp](https://github.com/openzipkin/zipkin-gcp) has better support for google trace headers
+ * [zipkin-go](https://github.com/openzipkin/zipkin-go) added go modules support, protobuf encoding and gRPC instrumentation.
+ * [zipkin-js](https://github.com/openzipkin/zipkin-js) added superagent and gRPC instrumentation, dropped node.js 4, and looks forward towards a 1.0 release in Typescript.
