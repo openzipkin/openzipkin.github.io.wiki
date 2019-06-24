@@ -11,7 +11,6 @@
   * [Java--Instrumentation-Techniques](Java--Instrumentation-Techniques)
 * [LastMonthInZipkin](LastMonthInZipkin)
 * [Meetups](Meetups)
-  * [2018-12-06-Zipkin-Meetup-at-Infostellar-Tokyo](2018-12-06-Zipkin-Meetup-at-Infostellar-Tokyo)
 * [Sites](Sites)
 * [Support-Guides](Support-Guides)
   * [Kafka](Kafka)
