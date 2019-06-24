@@ -1,24 +1,14 @@
-1.  <span>[ZIPKIN](index.html)</span>
-2.  <span>[Home](Home_91554412.html)</span>
-3.  <span>[Meetups](Meetups_97550755.html)</span>
-
-<span id="title-text"> ZIPKIN : 2018-12-06 Zipkin Meetup at Infostellar Tokyo </span>
-=====================================================================================
-
-Created by <span class="author"> Adrian Cole</span>, last modified by <span class="editor"> Tommy Ludwig</span> on Nov 22, 2018
-
-Overview
---------
+## Overview
 
 This document is for planning and notes on the Zipkin meetup at Infostellar's office in Tokyo.
 
-Attendees will not need to read this document. The attendee link will be <a href="https://zipkin.connpass.com/" class="uri" class="external-link">https://zipkin.connpass.com/</a> 
+Attendees will not need to read this document. The attendee link will be https://zipkin.connpass.com/
 
-### <span style="color: rgb(102,102,102);">Date</span>
+### Date
 
-<span style="color: rgb(0,0,0);">6 December after working hours in JST (UTC +9)</span>
+6 December after working hours in JST (UTC +9)
 
-### <span style="color: rgb(102,102,102);">Location</span>
+### Location
 
 The location is in the office building of Infostellar. It is open access.
 
@@ -35,53 +25,35 @@ The location is in the office building of Infostellar. It is open access.
 
 Tokyo [141-0031](tel:141-0031) Japan
 
-### <span style="color: rgb(102,102,102);">Output</span>
+### Output
 
-<span style="color: rgb(0,0,0);">We will add notes at the bottom of this document including links to things discussed and any takeaways.</span>
+We will add notes at the bottom of this document including links to things discussed and any takeaways.
 
-<span style="letter-spacing: 0.0px;"><span style="color: rgb(0,0,0);">Organizers and Presenters</span></span>
--------------------------------------------------------------------------------------------------------------
+## Organizers and Presenters
 
-1.  <span style="color: rgb(0,0,0);">Anuraag Agrawal
-    </span>
+1. Anuraag Agrawal
+2. Adrian Cole
+3. Igarashi
+4. Toshiaki Maki
+5. Tommy Ludwig
+6. Huy Do
 
-2.  <span style="color: rgb(0,0,0);">Adrian Cole</span>
+## Agenda
 
-3.  <span style="color: rgb(0,0,0);">Igarashi
-    </span>
+This is the draft agenda. Final will be published on https://zipkin.connpass.com/
 
-4.  <span style="color: rgb(0,0,0);">Toshiaki Maki
-    </span>
+### Thursday, 6 Dec
 
-5.  <span style="color: rgb(0,0,0);">Tommy Ludwig
-    </span>
+|        |                                                                                                |
+|--------|------------------------------------------------------------------------------------------------|
+| 7:00pm | 18 months later: Overview of changes code and community since Tokyo meetup #1                  |
+| 7:30pm | Tracing from the edge: what happens in tracing in interesting scenarios like Pub/Sub (Anuraag) |
+| 8:00pm | The road to better Zipkin UX: introducing Zipkin lens (Igarashi and Huy)                       |
 
-6.  <span style="color: rgb(0,0,0);">Huy Do</span>
+## Outcomes
 
-<span style="color: rgb(0,0,0);">Agenda</span>
-----------------------------------------------
+Add outcomes categories as appropriate, such as planning, social, code or doc improvements.
 
-<span style="color: rgb(0,0,0);">This is the draft agenda. Final will be published on <a href="https://zipkin.connpass.com/" class="uri" class="external-link">https://zipkin.connpass.com/</a> </span>
+## Notes
 
-### <span style="color: rgb(0,0,0);">Thursday, 6 Dec</span>
-
-|                                                |                                                                                                                                        |
-|------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| <span style="color: rgb(0,0,0);">7:00pm</span> | 18 months later: Overview of changes code and community since Tokyo meetup \#1 (Adrian)                                                |
-| <span style="color: rgb(0,0,0);">7:30pm</span> | <span style="color: rgb(0,0,0);">Tracing from the edge: what happens in tracing in interesting scenarios like Pub/Sub (Anuraag)</span> |
-| <span style="color: rgb(0,0,0);">8:00pm</span> | <span style="color: rgb(34,34,34);">The road to better Zipkin UX: introducing Zipkin lens</span> (Igarashi and Huy)                    |
-
-<span style="color: rgb(0,0,0);">
-Outcomes</span>
----------------------------------
-
-*<span style="color: rgb(0,0,255);">Add outcomes categories as appropriate, such as planning, social, code or doc improvements.</span>*
-
-<span style="color: rgb(0,0,0);">Notes</span>
----------------------------------------------
-
-<span style="color: rgb(0,0,0);">Notes will run below here as the meetup progresses. Please don't write anything that shouldn't be publicly visible!</span>
-
-Document generated by Confluence on Jun 18, 2019 18:50
-
-[Atlassian](http://www.atlassian.com/)
+** Notes will run below here as the meetup progresses. Please don't write anything that shouldn't be publicly visible!**
