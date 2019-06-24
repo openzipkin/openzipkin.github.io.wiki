@@ -13,6 +13,5 @@
 * [Meetups](Meetups)
 * [Sites](Sites)
 * [Support-Guides](Support-Guides)
-  * [Kafka](Kafka)
 * [Workshops](Workshops)
 * [Archived](Archived)
