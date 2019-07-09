@@ -1,79 +1,54 @@
-1.  <span>[ZIPKIN](index.html)</span>
-2.  <span>[Home](Home_91554412.html)</span>
-3.  <span>[Sites](Sites_95651346.html)</span>
-
-<span id="title-text"> ZIPKIN : Site Template </span>
-=====================================================
-
-Created by <span class="author"> Adrian Cole</span>, last modified on Nov 30, 2018
-
 This is a template you can use to detail your site setup. It is important to provide some summary data even if you have blogs about it. This allows others to quickly learn about your site and compare vs others. Feel free to also include links to your blogs, decks or videos.
 
 **How to use this**
 
-Copy/paste this template into a new wiki under [Sites](Sites_95651346.html).
+Copy/paste this template into a new wiki under [Sites].
 
 Change the title (Site Template) to the name of your site, then replace variables with things relevant to your site, and replace questions with answers. Remove sections irrelevant to you.
 
-### <span style="color: rgb(51,102,255);text-decoration: none;">Introduction and Scope</span>
+### Introduction and Scope<
 
--   <span style="color: rgb(0,0,0);text-decoration: none;">At COMPANY, we have X engineers on Y teams managing Z services. 1 engineer works on distributed tracing.</span>
+* At COMPANY, we have X engineers on Y teams managing Z services. 1 engineer works on distributed tracing.
+* Generally speaking, instrumentation is covered by X and Y due to most services being Z
+* As of MM-YYYY, we are using X as a data pipeline into Y storage, using Z for analysis and search.
 
-<!-- -->
+### System Overview
 
--   <span style="color: rgb(0,0,0);text-decoration: none;">Generally speaking, instrumentation is covered by X and Y due to most services being Z</span>
+#### instrumentation
+approach, platforms supported
 
--   <span style="color: rgb(0,0,0);text-decoration: none;">As of MM-YYYY, we are using X as a data pipeline into Y storage, using Z for analysis and search.
-    </span>
+#### data ingestion
+formats, data pipeline, sampling
 
-### <span style="color: rgb(51,102,255);text-decoration: none;">System Overview</span>
+#### data store and aggregation
+data at rest, retention, indexing, cleansing
 
--   <span style="color: rgb(0,0,0);text-decoration: none;">instrumentation - approach, platforms supported</span>
+#### realtime and batch analysis
+techniques, visualizations, UI, tooling
 
--   <span style="color: rgb(0,0,0);text-decoration: none;">data ingestion - formats, data pipeline, sampling</span>
+### Site-specific data conventions
 
--   <span style="color: rgb(0,0,0);text-decoration: none;">data store and aggregation - data at rest, retention, indexing, cleansing</span>
+#### service name
+what is the source of your Zipkin service name? does it come from discovery? Is it used in other tools like metrics?
 
--   <span style="color: rgb(0,0,0);text-decoration: none;">realtime and batch analysis - techniques, visualizations, UI, tooling</span>
+#### site-specific tags
+which tags do you rely on for search or aggregation? For example, do you add correlation or environment IDs to spans? Which are fixed cardinality
 
-<span style="color: rgb(0,0,0);">
-</span>
+### Goals
 
-### <span style="color: rgb(51,102,255);">Site-specific data conventions</span>
+#### What near, middle and long term milestones exist?
+#### What value are the business looking to receive?
+#### What improvements are you looking to further?
+#### What other projects relate to your tracing goals?
 
--   <span style="color: rgb(0,0,0);">service name - what is the source of your Zipkin service name? does it come from discovery? Is it used in other tools like metrics?</span>
+### Current Status (DD-YYYY)
+*The following is just an example, tailor it to your site and feel free to add diagrams.*
 
--   <span style="color: rgb(0,0,0);">site-specific tags - which tags do you rely on for search or aggregation? For example, do you add correlation or environment IDs to spans? Which are fixed cardinality</span><span style="color: rgb(0,0,0);">?</span>
+* NN+ services using Zipkin in the non-production and NN+ in production. Mainly in XX (cloud or infra platform)
+* By end of this year we are aiming to increase it to NNN+ for mostly cutting across our critical paths.
+* In production, we have N instances of Zipkin collectors (3 for each Http and Kafka transports)
+* We are reuse the same  Elasticsearch clusters (10 Nodes) setup for Logging, retaining spans for 7 days. The above architecture results in NNNN spans/day roughly N-NGB on disk.
 
-### <span style="color: rgb(51,102,255);text-decoration: none;">Goals</span>
 
--   <span style="color: rgb(0,0,0);text-decoration: none;">What near, middle and long term milestones exist?</span>
--   <span style="color: rgb(0,0,0);text-decoration: none;">What value are the business looking to receive?</span>
--   What improvements are you looking to further?
--   <span style="color: rgb(0,0,0);text-decoration: none;">What other projects relate to your tracing goals?</span>
+**Note** If you are a SaaS, consider that trace count and sampling rate can be used to reverse-engineer traffic rate. This might be insider information, depending on your company's rules. Span rate or volume (like MB/s) may not be so revealing as there are an arbitrary amount of spans per trace. Alternatives such as this can help facilitate sharing without leaking!
 
-### <span style="color: rgb(51,102,255);text-decoration: none;">Current Status (DD-YYYY)</span>
-
-<span style="color: rgb(0,0,0);text-decoration: none;">The following is just an example, tailor it to your site and feel free to add diagrams.
-</span>
-
-<span style="color: rgb(0,0,0);text-decoration: none;">
-</span>
-
-<span style="color: rgb(0,0,0);text-decoration: none;">NN+ services using Zipkin in the non-production and NN+ in production. Mainly in XX (cloud or infra platform)
-</span>
-
-<span style="color: rgb(0,0,0);text-decoration: none;">By end of this year we are aiming to increase it to NNN+ for mostly cutting across our critical paths.</span>
-
-<span style="color: rgb(0,0,0);text-decoration: none;">In production, we have N instances of Zipkin collectors (3 for each Http and Kafka transports)</span>
-
-<span style="color: rgb(0,0,0);text-decoration: none;">We are reuse the same  Elasticsearch clusters (10 Nodes) setup for Logging, retaining spans for 7 days. The above architecture results in NNNN spans/day roughly N-NGB on disk.</span>
-
-<span style="color: rgb(0,0,0);text-decoration: none;">**
-**</span>
-
-<span style="color: rgb(0,0,0);text-decoration: none;">**Note** If you are a SaaS, consider that trace count and sampling rate can be used to reverse-engineer traffic rate. This might be insider information, depending on your company's rules. Span rate or volume (like MB/s) may not be so revealing as there are an arbitrary amount of spans per trace. Alternatives such as this can help facilitate sharing without leaking!</span>
-
-Document generated by Confluence on Jun 18, 2019 18:50
-
-[Atlassian](http://www.atlassian.com/)
