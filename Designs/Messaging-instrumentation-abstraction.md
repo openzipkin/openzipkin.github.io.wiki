@@ -6,21 +6,36 @@ Especially noticed in the Brave project, there are similar sampling and data pol
 
 | language | status | tools supported |
 | -------- | ------ | --------------- |
-| java     | [draft](https://github.com/apache/incubator-zipkin-brave/pull/904#pullrequestreview-235347022) | kafka |
+| java     | [draft](https://github.com/apache/incubator-zipkin-brave/pull/914) | kafka, jms |
 
 ## Commonly parsed data
 
-The tag names used in spans or metrics will vary, but the data needed will vary less. For example, even if we use a standard name in zipkin for a message topic, such as "messaging.topic", when exporting to other systems such as Amazon, this tag will be renamed. For this reason, we should consider the same parsing style as used in http, which focuses on getting the data independently from how it is named.
+The tag names used in spans or metrics will vary, but the data needed will vary less. For example, even if we use a standard name in zipkin for a message channel (topic or queue), such as "messaging.channel", when exporting to other systems such as Amazon, this tag will be renamed. For this reason, we should consider the same parsing style as used in http, which focuses on getting the data independently from how it is named.
 
-The following example is from the HTTP abstraction in Java. When we come up with a messaging abstraction, we should change this code block
+When Producer side sends data to a messaging broker:
 
 ```java
-  public <Req> void request(HttpAdapter<Req, ?> adapter, Req req, SpanCustomizer customizer) {
-    customizer.name(spanName(adapter, req));
-    String method = adapter.method(req);
-    if (method != null) customizer.tag("http.method", method);
-    String path = adapter.path(req);
-    if (path != null) customizer.tag("http.path", path);
+  public Span startSend(Chan channel, Msg message) {
+    C carrier = adapter.carrier(message);
+    TraceContext maybeParent = tracing.currentTraceContext().get();
+    Span span;
+    if (maybeParent == null) {
+      span = tracing.tracer().nextSpan(extractor.extract(carrier));
+    } else {
+      span = tracing.tracer().newChild(maybeParent);
+    }
+
+    if (!span.isNoop()) {
+      span.kind(Span.Kind.PRODUCER);
+      parser.start("send", adapter, channel, message, span.context(), span.customizer());
+      String remoteServiceName = adapter.brokerName(channel);
+      if (remoteServiceName != null) span.remoteServiceName(remoteServiceName);
+      span.start();
+    }
+
+    injector.inject(span.context(), carrier);
+
+    return span;
   }
 ```
 
@@ -28,7 +43,11 @@ The following are functions that parse data, noted for whether they are default 
 
 | function | required | default? | description | supported implementations (required implies all must support) |
 | -------- | -------- | -------- | ----------- | ------------------------------------------------------------- |
-| channel  | true     | span.tags.message.channel | | kafka |
+| channel  | true     | span.tags.message.channel | | kafka, jms |
+| channel_kind  | true     | span.tags.message.channel_kind | | kafka, jms |
+| message_id  | false     | span.tags.message.message_id | Message identifier. We choose to name it `message_id` as most implementations ([JMS](https://docs.oracle.com/html/E13943_01/WebLogic.Messaging.IMessage.JMSMessageID.html), [AMQP](https://www.rabbitmq.com/amqp-0-9-1-reference.html#class.basic), [RocketMQ](https://github.com/apache/rocketmq/blob/master/common/src/main/java/org/apache/rocketmq/common/message/MessageId.java)) | kafka, jms |
+| broker_name  | true     | span.remote_service_name | | kafka, jms |
+| protocol | true | span.tags.messaging.protocol | Messaging protocol and version e.g. kafka, jms, stomp, amqp | |
 
 ## Design Concerns
 
