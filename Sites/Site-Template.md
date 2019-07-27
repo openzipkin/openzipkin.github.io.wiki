@@ -6,7 +6,7 @@ Copy/paste this template into a new wiki under [Sites].
 
 Change the title (Site Template) to the name of your site, then replace variables with things relevant to your site, and replace questions with answers. Remove sections irrelevant to you.
 
-### Introduction and Scope<
+### Introduction and Scope
 
 * At COMPANY, we have X engineers on Y teams managing Z services. 1 engineer works on distributed tracing.
 * Generally speaking, instrumentation is covered by X and Y due to most services being Z
