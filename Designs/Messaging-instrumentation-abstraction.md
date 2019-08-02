@@ -43,9 +43,9 @@ The following are functions that parse data, noted for whether they are default 
 
 | function | required | default? | description | supported implementations (required implies all must support) |
 | -------- | -------- | -------- | ----------- | ------------------------------------------------------------- |
-| channel_name  | true     | span.tags.message.channel_name | | kafka, jms |
-| channel_kind  | true     | span.tags.message.channel_kind | | kafka, jms |
-| message_id  | false     | span.tags.message.message_id | Message identifier. We choose to name it `message_id` as most implementations ([JMS](https://docs.oracle.com/html/E13943_01/WebLogic.Messaging.IMessage.JMSMessageID.html), [AMQP](https://www.rabbitmq.com/amqp-0-9-1-reference.html#class.basic), [RocketMQ](https://github.com/apache/rocketmq/blob/master/common/src/main/java/org/apache/rocketmq/common/message/MessageId.java)) | kafka, jms |
+| channel_name  | true     | span.tags.messaging.channel_name | | kafka, jms |
+| channel_kind  | true     | span.tags.messaging.channel_kind | | kafka, jms |
+| message_id  | false     | span.tags.messaging.message_id | Message identifier. We choose to name it `message_id` as most implementations ([JMS](https://docs.oracle.com/html/E13943_01/WebLogic.Messaging.IMessage.JMSMessageID.html), [AMQP](https://www.rabbitmq.com/amqp-0-9-1-reference.html#class.basic), [RocketMQ](https://github.com/apache/rocketmq/blob/master/common/src/main/java/org/apache/rocketmq/common/message/MessageId.java)) | kafka, jms |
 | broker_name  | true     | span.remote_service_name | | kafka, jms |
 | protocol | true | span.tags.messaging.protocol | Messaging protocol and version e.g. kafka, jms, stomp, amqp | |
 
