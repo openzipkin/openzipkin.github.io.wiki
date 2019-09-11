@@ -1,8 +1,8 @@
 ## Goal
 Secondary sampling means participants choose trace data from a request even when it is not sampled with B3. This is particularly important with customer support or triage in large deployments. For example:
 
-* I want to see 10% of gateway requests with a path expression `/play/*`. However, I only want data from the gateway and playback services.
-* I want to see 15% of `authUser()` gRPC requests, but only data between the auth service and its cache.
+* `gatewayplay`: I want to see 1 gateway request per second with a path expression `/play/*`. However, I only want data from the gateway and playback services.
+* `authcache`: I want to see up to 100 `authUser()` gRPC requests per second, but only between the auth service and its cache.
 
 This design allows multiple participants to perform investigations that possibly overlap, while only incurring overhead at most once. For example, if B3 is sampled, all investigations reuse its data. If B3 is not, investigations only record data at trigger points in the request.
 
@@ -112,7 +112,7 @@ sampling: authcache:ttl=1
 The cache service triggers, decrements the ttl to 0, and appends `authcache` to `span.tags.sampled_keys` when reporting the span. The header injection logic knows to redact any ttl=0 fields from further propagation. In other words, no special logic is needed to redact authcache.
 
 ### gatewayplay
-I want to see 1 gateway request per second with a path expression `/play/*`. Moreover, I only want data from the gateway and playback services.
+I want to see 1 gateway request per second with a path expression `/play/*`. However, I only want data from the gateway and playback services.
 
 This use case is interesting because the trigger occurs at the same node that provisions the sampling key. Also, it involves skipping the `api` service, which may cause some technical concerns at the forwarding layer.
 
@@ -123,7 +123,7 @@ The gateway adds the sampling key `gatewayplay` to the `sampling` field. It atta
 sampling: gatewayplay:rps=1
 ```
 
-As the gateway itself is also a participant, internally it triggers a sampling decision. If that decision is accept, than only the `gatewayplay` key is propagated. If it was drop, then the key is redacted. In other words, a sampling key could be added and deleted before ever being encoded as a header, when the node provisioning the sampling key is also a participant.
+As the gateway itself is also a participant, internally it triggers a sampling decision. If that decision is accept, then only the `gatewayplay` key is propagated. If it was drop, then the key is redacted. In other words, a sampling key could be added and deleted before ever being encoded as a header, when the node provisioning the sampling key is also a participant.
 
 Let's assume the decision was pass. The gateway service records the request regardless of B3 headers and appends `gatewayplay` to `span.tags.sampled_keys` when reporting the span. Outbound headers include just the name of the sampling key.
 ```
