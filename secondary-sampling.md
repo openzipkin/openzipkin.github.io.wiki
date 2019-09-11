@@ -1,3 +1,17 @@
+## Goal
+Secondary sampling means participants choose trace data from a request even when it is not sampled with B3. This is particularly important with customer support or triage in large deployments. For example:
+
+* I want to see 10% of gateway requests with a path expression `/play/*`. However, I only want data from the gateway and playback services.
+* I want to see 15% of `authUser()` gRPC requests, but only data between the auth service and its cache.
+
+This design allows multiple participants to perform investigations that possibly overlap, while only incurring overhead at most once. For example, if B3 is sampled, all investigations reuse its data. If B3 is not, investigations only record data at trigger points in the request.
+
+The fundamentals of this design are the following:
+* A function of request creates zero or many "sampling keys". This function trigger anywhere in the service graph.
+* A header `sampling-keys` is co-propagated with B3 including these labels.
+* A delimited span tag `sampled-keys` is added to all recorded spans, including a keyword 'b3' to indicate the span was primarily sampled also.
+* A Zipkin collector routes data to relevant participants by parsing the `sampled-keys` tag.
+
 ## Background
 
 Typically, a Zipkin trace is sampled up front and before any activity is recorded. [B3 propagation](https://github.com/openzipkin/b3-propagation/) conveys the sampling decision downwards consistently. In other words, a "no" the decision never changes from unsampled to sampled on the same request.
