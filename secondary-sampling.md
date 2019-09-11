@@ -9,7 +9,7 @@ This design allows multiple participants to perform investigations that possibly
 The fundamentals of this design are the following:
 * A function of request creates zero or many "sampling keys". This function trigger anywhere in the service graph.
 * A header `sampling-keys` is co-propagated with B3 including these labels.
-* A delimited span tag `sampled-keys` is added to all recorded spans, including a keyword 'b3' to indicate the span was primarily sampled also.
+* A delimited span tag `sampled-keys` is added to all recorded spans. `sampled-keys` is a subset of `sampling-keys`, relevant for this hop. Notably, it may include a keyword 'b3' if the span was B3 sampled.
 * A Zipkin collector routes data to relevant participants by parsing the `sampled-keys` tag.
 
 ## Background
