@@ -16,6 +16,9 @@ The below design is made to drop into existing Zipkin sites and cause no breaks 
 * A delimited span tag `sampled_keys` is added to all recorded spans. `sampled_keys` is a subset of all propagated keys relevant for this hop. Notably, it may include a keyword 'b3' if the span was B3 sampled.
 * A "trace forwarder" routes data to relevant participants by parsing the `sampled_keys` tag.
 
+## Credit
+This design comes with thanks to [Narayanan Arunachalam](https://github.com/narayaruna/) who spent the last year integrating several tracing systems into one pipeline at Netflix. The sampling keys concept originates from internal work which collaborates with a dynamic property system to trigger data collection for support scenarios.
+
 ## Background
 
 Typically, a Zipkin trace is sampled up front and before any activity is recorded. [B3 propagation](https://github.com/openzipkin/b3-propagation/) conveys the sampling decision downwards consistently. In other words, a "no" the decision never changes from unsampled to sampled on the same request.
