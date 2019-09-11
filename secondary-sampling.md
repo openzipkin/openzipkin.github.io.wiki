@@ -1,12 +1,16 @@
-## Goal
-Secondary sampling means participants choose trace data from a request even when it is not sampled with B3. This is particularly important with customer support or triage in large deployments. For example:
+## Overview
+Secondary sampling allows participants to choose trace data from a request even when it is not sampled with B3. This is particularly important with customer support or triage in large deployments. Triggers occur based on propagated "sampling keys", human readable labels that identify an investigation or a topology of interest.
+
+This design allows multiple participants to perform investigations that possibly overlap, while only incurring overhead at most once. For example, if B3 is sampled, all investigations reuse its data. If B3 is not, investigations only record data at trigger points in the request.
+
+After recording, these keys are passed to a Trace Forwarder who can easily dispatch the same data to many places which may have different retention and cost profiles. This is a cheaper and more focused approach than sending 100% data to a triage system for late sampling. By partitioning data by investigation, any span processors start with the most relevant subset of the network. For example, topology graphs can operate with less data and without uninteresting data. Any late sampling that exists skips less data.
+
+Here are some examples of sampling keys:
 
 * `gatewayplay`: I want to see 1 gateway request per second with a path expression `/play/*`. However, I only want data from the gateway and playback services.
 * `authcache`: I want to see up to 100 `authUser()` gRPC requests per second, but only between the auth service and its cache.
 
-This design allows multiple participants to perform investigations that possibly overlap, while only incurring overhead at most once. For example, if B3 is sampled, all investigations reuse its data. If B3 is not, investigations only record data at trigger points in the request.
-
-The fundamentals of this design are the following:
+The below design is made to drop into existing Zipkin sites and cause no breaks of the primary sampling logic. The fundamentals used are:
 * A function of request creates zero or many "sampling keys". This function trigger anywhere in the service graph.
 * A header `sampling` is co-propagated with B3 including these keys and associated metadata.
 * A delimited span tag `sampled_keys` is added to all recorded spans. `sampled_keys` is a subset of all propagated keys relevant for this hop. Notably, it may include a keyword 'b3' if the span was B3 sampled.
