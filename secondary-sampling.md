@@ -9,7 +9,7 @@ This design allows multiple participants to perform investigations that possibly
 The fundamentals of this design are the following:
 * A function of request creates zero or many "sampling keys". This function trigger anywhere in the service graph.
 * A header `samplingkeys` is co-propagated with B3 including these labels.
-* A delimited span tag `sampled_keys` is added to all recorded spans. `sampled_keys` is a subset of `sampling-keys`, relevant for this hop. Notably, it may include a keyword 'b3' if the span was B3 sampled.
+* A delimited span tag `sampled_keys` is added to all recorded spans. `sampled_keys` is a subset of `samplingkeys`, relevant for this hop. Notably, it may include a keyword 'b3' if the span was B3 sampled.
 * A "trace forwarder" routes data to relevant participants by parsing the `sampled_keys` tag.
 
 ## Background
@@ -27,10 +27,10 @@ The important takeaway is that existing Zipkin sites select traces based on crit
 For the rest of this document, we'll call this up front, consistent decision the "primary sampling decision". We'll understand that this primary decision is propagated in-process in a trace context and across nodes using [B3 propagation](https://github.com/openzipkin/b3-propagation/).
 
 ## Sampling Keys
-Sampling keys are human readable labels corresponding to a trace participant. There's no established registry or mechanism for choosing these labels, as it is site-specific. An example might be `auth15pct`.
+Secondary sampling decisions can happen anywhere in the trace and can trigger recording anywhere also. For example, a gateway could add a sampling key that is triggered only upon reaching a specific service. Sampling keys are human readable labels corresponding to a trace participant. There's no established registry or mechanism for choosing these labels, as it is site-specific. An example might be `auth15pct`.
 
-## The `samplingkeys` header
-Secondary sampling decisions can happen anywhere in the trace and can trigger recording anywhere also. For example, a gateway could add a sampling key that is triggered only upon reaching a specific service. The `samplingkeys` header (or specifically propagated field) carries the sampling keys and any state associated with them (such as TTL values).
+### The `samplingkeys` header
+The `samplingkeys` header (or specifically propagated field) carries the sampling keys and any state associated with them (such as TTL values).
 
 The naming convention `samplingkeys` follows the same design concern as [b3 single](https://github.com/openzipkin/b3-propagation/blob/master/RATIONALE.md#relationship-to-jms-java-message-service). Basically, hyphens cause problems across messaging links. By avoiding them, we allow the same system to work with message traces as opposed to just RPC ones, and with no conversion concerns.
 
@@ -44,7 +44,7 @@ Each participant in the trace could have different capacities, retention rates a
 
 If the trace forwarder sees two keys b3 and gateway, it knows to forward the same span to the standard Zipkin backend as well as the API Gateway team's Zipkin.
 
-## The `sampled_keys` Tag
+### The `sampled_keys` Tag
 As trace data is completely out-of-band: it is decoupled from request headers. For example, if the forwarder needs to see sampled keys, they must be encoded into a tag `sampled_keys`.
 
 The naming convention `sampled_keys` two important facets. One is that it is encoded lower_snake_case. This is to allow straight-forward json path expressions, like `tags.sampled_keys`. Secondly this is the word "sampled" to differentiate this from the `samplingkeys` header. Keys sampled are a subset of all sampling keys, hence the word "sampled" not "sampling". The value is comma separated as it is easy to tokenize. It isn't a list because Zipkin's data format only allows string values.
