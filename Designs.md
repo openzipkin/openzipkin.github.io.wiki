@@ -6,3 +6,4 @@ Zipkin is somewhat feature conservative due to the amount of effort involved to 
   * [Firehose mode](Firehose-mode)
   * [Messaging instrumentation abstraction](Messaging-instrumentation-abstraction)
   * [Site-specific Tags](Site-specific-Tags)
+  * [Secondary Sampling](secondary-sampling)
