@@ -37,14 +37,14 @@ For the rest of this document, we'll call this up front, consistent decision the
 Secondary sampling decisions can happen anywhere in the trace and can trigger recording anywhere also. For example, a gateway could add a sampling key that is triggered only upon reaching a specific service. Sampling keys are human readable labels corresponding to a trace participant. There's no established registry or mechanism for choosing these labels, as it is site-specific. An example might be `auth15pct`.
 
 ### The `sampling` field
-The `sampling` header (or specifically propagated field) carries the sampling keys and any state associated with them (such as TTL values). Keys are semi-colon delimited. If keys have metadata associated, metadata begins at the colon (:) character and is itself comma delimited. This means semi-colons, colons and commas are all reserved characters.
+The `sampling` header (or specifically propagated field) carries the sampling keys and any state associated with them (such as TTL values). Keys are comma delimited. If keys have metadata associated, metadata begins at the semi-colon (;) character and is itself semi-colon delimited. This means semi-colons and commas are all reserved characters.
 
 For example, here's encoding 100 requests per second and a TTL of 1 for the `authcache` key:
 ```
-sampling: authcache:rps=100,ttl=1
+sampling: authcache;rps=100;ttl=1
 ```
 
-The naming convention `sampling` follows the same design concern as [b3 single](https://github.com/openzipkin/b3-propagation/blob/master/RATIONALE.md#relationship-to-jms-java-message-service). Basically, hyphens cause problems across messaging links. By avoiding them, we allow the same system to work with message traces as opposed to just RPC ones, and with no conversion concerns.
+The naming convention `sampling` follows the same design concern as [b3 single](https://github.com/openzipkin/b3-propagation/blob/master/RATIONALE.md#relationship-to-jms-java-message-service). Basically, hyphens cause problems across messaging links. By avoiding them, we allow the same system to work with message traces as opposed to just RPC ones, and with no conversion concerns.  This encoding is the similar to the [Accept header](https://tools.ietf.org/html/rfc7231#section-5.3.2) in order to provide familiarity.
 
 ## Non-interference
 The application is unaware secondary sampling. It is critical that this design and tooling in no way change the api surface to instrumentation libraries, such as what's used by frameworks like Spring Boot. This reduces implementation risk and also allows the feature to be enabled or disabled without affecting production code.
@@ -104,16 +104,16 @@ This scenario is interesting as the decision happens well past the gateway. As t
 
 The gateway adds the sampling key `authcache` to the `sampling` field. It attaches the requests per second parameter and the ttl.
 ```
-sampling: authcache:rps=100,ttl=1
+sampling: authcache;rps=100;ttl=1
 ```
 
-The complete state `authcache:rps=100,ttl=1` is ignored by all nodes until the auth service. Even if they add other sampling keys, they do not drop this one.
+The complete state `authcache;rps=100;ttl=1` is ignored by all nodes until the auth service. Even if they add other sampling keys, they do not drop this one.
 
 When the auth service sees a sampling parameter (rps), it triggers a decision. Assuming the decision is yes, it consumes the `tps=100` sampling parameter and passes the TTL value down to the cache service. Otherwise, it redacts the key.
 
 Let's assume the decision was pass. The auth service records the request regardless of B3 headers and appends `authcache` to `span.tags.sampled_keys` when reporting the span. Outbound headers include the name of the sampling key and the ttl value.
 ```
-sampling: authcache:ttl=1
+sampling: authcache;ttl=1
 ```
 
 The cache service triggers, decrements the ttl to 0, and appends `authcache` to `span.tags.sampled_keys` when reporting the span. The header injection logic knows to redact any ttl=0 fields from further propagation. In other words, no special logic is needed to redact authcache.
@@ -127,7 +127,7 @@ This use case is interesting because the trigger occurs at the same node that pr
 
 The gateway adds the sampling key `gatewayplay` to the `sampling` field. It attaches the requests per second parameter.
 ```
-sampling: gatewayplay:rps=1
+sampling: gatewayplay;rps=1
 ```
 
 As the gateway itself is also a participant, internally it triggers a sampling decision. If that decision is accept, then only the `gatewayplay` key is propagated. If it was drop, then the key is redacted. In other words, a sampling key could be added and deleted before ever being encoded as a header, when the node provisioning the sampling key is also a participant.
