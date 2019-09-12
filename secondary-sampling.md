@@ -12,7 +12,7 @@ Here are some examples of sampling keys:
 
 The below design is made to drop into existing Zipkin sites and cause no breaks of the primary sampling logic. The fundamentals used are:
 * A function of request creates zero or many "sampling keys". This function trigger anywhere in the service graph.
-* A header `sampling` is co-propagated with B3 including these keys and associated metadata.
+* A header `sampling` is co-propagated with B3 including these keys and any parameters.
 * A delimited span tag `sampled_keys` is added to all recorded spans. `sampled_keys` is a subset of all propagated keys relevant for this hop. Notably, it may include a keyword 'b3' if the span was B3 sampled.
 * A "trace forwarder" routes data to relevant participants by parsing the `sampled_keys` tag.
 
@@ -37,11 +37,11 @@ For the rest of this document, we'll call this up front, consistent decision the
 Secondary sampling decisions can happen anywhere in the trace and can trigger recording anywhere also. For example, a gateway could add a sampling key that is triggered only upon reaching a specific service. Sampling keys are human readable labels corresponding to a trace participant. There's no established registry or mechanism for choosing these labels, as it is site-specific. An example might be `auth15pct`.
 
 ### The `sampling` field
-The `sampling` header (or specifically propagated field) carries the sampling keys and any state associated with them (such as TTL values). Keys are comma delimited. If keys have metadata associated, metadata begins at the semi-colon (;) character and is itself semi-colon delimited. This means semi-colons and commas are all reserved characters.
+The `sampling` header (or specifically propagated field) carries the sampling keys and any parameters, such as ttl. Keys are comma delimited. Parameters for a key begin at the semi-colon (;) character and are themselves semi-colon delimited. This means semi-colons and commas are all reserved characters.
 
-For example, here's encoding 100 requests per second and a TTL of 1 for the `authcache` key:
+For example, here's encoding of TTL 1 for the `authcache` key:
 ```
-sampling: authcache;rps=100;ttl=1
+sampling: authcache;ttl=1
 ```
 
 The naming convention `sampling` follows the same design concern as [b3 single](https://github.com/openzipkin/b3-propagation/blob/master/RATIONALE.md#relationship-to-jms-java-message-service). Basically, hyphens cause problems across messaging links. By avoiding them, we allow the same system to work with message traces as opposed to just RPC ones, and with no conversion concerns.  This encoding is the similar to the [Accept header](https://tools.ietf.org/html/rfc7231#section-5.3.2) in order to provide familiarity.
@@ -67,7 +67,9 @@ The special sampling key `b3` ensures secondarily sampled data are not confused 
 ## Impact of skipping a service
 It is possible that some sampling keys skip hops, or services, when recording. When this happens, parent IDs will be wrong, and also any dependency links will also be wrong. It may be heuristically possible to reconnect the spans, but this will push complexity into the forwarder, at least requiring it to buffer a trace based on a sampling key.
 
-There are a couple ways to mitigate this. One is don't ever skip nodes! this is the easiest by far. Another way is to use a more complex state management which propagates the upstream context in the `sampling` header similar to how `tracestate` was originally designed.
+For this reason, we always update the `spanId` parameter of the corresponding `sampling` field entry. When a discrepancy is noticed, this parameter is copied to the corresponding `sampled_keys` tag entry as `parentId`.
+
+This allows any trace forwarders to correct the hierarchy as needed. Please look at the gatewayplay example for details.
 
 ## Implementation requirements
 Not all tracing libraries have the same features. The following are required for this design to work:
@@ -77,9 +79,9 @@ Not all tracing libraries have the same features. The following are required for
 * trace context extractors must see request objects, to allow for secondary request sampling decisions.
   * often they can only see headers, but they now need to see the entire request object (ex the http path)
 * ability to attach extra data to the trace context, in order to store sampling key state.
+* ability to differentiate local roots from intermediate spans. This is needed to detect if a hierarchy problem exists.
 * a span finished hook needs to be able write the `sampled_keys` tag based on this state.
 * the span reporter needs to be able to see all spans, not just B3 sampled ones.
-
 
 ## Example participants
 
@@ -102,21 +104,21 @@ This scenario is interesting as the decision happens well past the gateway. As t
 
 #### Example flow
 
-The gateway adds the sampling key `authcache` to the `sampling` field. It attaches the requests per second parameter and the ttl.
+The gateway adds the sampling key `authcache` to the `sampling` field. Configuration management is responsible to ship the TTL and sample rate to the auth node.
 ```
-sampling: authcache;rps=100;ttl=1
-```
-
-The complete state `authcache;rps=100;ttl=1` is ignored by all nodes until the auth service. Even if they add other sampling keys, they do not drop this one.
-
-When the auth service sees a sampling parameter (rps), it triggers a decision. Assuming the decision is yes, it consumes the `tps=100` sampling parameter and passes the TTL value down to the cache service. Otherwise, it redacts the key.
-
-Let's assume the decision was pass. The auth service records the request regardless of B3 headers and appends `authcache` to `span.tags.sampled_keys` when reporting the span. Outbound headers include the name of the sampling key and the ttl value.
-```
-sampling: authcache;ttl=1
+sampling: authcache
 ```
 
-The cache service triggers, decrements the ttl to 0, and appends `authcache` to `span.tags.sampled_keys` when reporting the span. The header injection logic knows to redact any ttl=0 fields from further propagation. In other words, no special logic is needed to redact authcache.
+The complete key `authcache` is ignored by all nodes until the auth service. Even if they add other sampling keys, they do not drop this one.
+
+When the auth service sees this key, it looks up the trigger and ttl parameters from out-of-band configuration. Then, it triggers a decision. Assuming the decision is yes, it adds the TTL value down to the cache service. 
+
+Let's assume the decision was pass. The auth service records the request regardless of B3 headers and appends `authcache` to `span.tags.sampled_keys` when reporting the span. Outbound headers include the name of the sampling key, the ttl value and the span ID of the outbound request.
+```
+sampling: authcache;ttl=1;spanId=19f84f102048e047
+```
+
+The cache service does not need any configuration state as it knows to trigger based on a non-zero TTL. Upon reading the header, it records decrements the ttl to 0, and appends `authcache` to `span.tags.sampled_keys` when reporting the span. The propagation logic knows to redact any ttl=0 fields. In other words, no special logic is needed to redact authcache.
 
 ### gatewayplay
 I want to see 50 gateway requests per second with a path expression `/play/*`. However, I only want data from the gateway and playback services.
@@ -125,18 +127,34 @@ This use case is interesting because the trigger occurs at the same node that pr
 
 #### Example flow
 
-The gateway adds the sampling key `gatewayplay` to the `sampling` field. It attaches the requests per second parameter.
-```
-sampling: gatewayplay;rps=50
-```
-
-As the gateway itself is also a participant, internally it triggers a sampling decision. If that decision is accept, then only the `gatewayplay` key is propagated. If it was drop, then the key is redacted. In other words, a sampling key could be added and deleted before ever being encoded as a header, when the node provisioning the sampling key is also a participant.
-
-Let's assume the decision was pass. The gateway service records the request regardless of B3 headers and appends `gatewayplay` to `span.tags.sampled_keys` when reporting the span. Outbound headers include just the name of the sampling key.
+Similar `authcache`, the gateway adds the sampling key `gatewayplay` to the `sampling` field.
 ```
 sampling: gatewayplay
 ```
 
+As the gateway itself is also a participant, internally it triggers a sampling decision based on out-of-band configuration. If that decision is accept, then only the `gatewayplay` key is propagated. If it was drop, then the key is redacted. In other words, a sampling key could be added and deleted before ever being encoded as a header, when the node provisioning the sampling key is also a participant.
+
+Let's assume the decision was pass. The gateway service records the request regardless of B3 headers and appends `gatewayplay` to `span.tags.sampled_keys` when reporting the span. Outbound headers include the name of the sampling key and the span ID of the outbound request.
+```
+sampling: gatewayplay;spanId=26bd982d53f50d1f
+```
+
 The sampling field is unaltered as it passes the api service because out-of-band configuration does not trigger on the key `gatewayplay`. The api service would only report data if the request was B3 sampled.
 
-The api service triggers on this key, ensuring data is sampled locally even if B3 is unsampled. When reporting, it appends `gatewayplay` to `span.tags.sampled_keys`
+The api service triggers on this key. Noticing the last span ID is not its parent, it uses the propagated `spanId=26bd982d53f50d1f` as its parent ID when reporting the span. Literally, this would be `b3,gatewayplay;parentId=26bd982d53f50d1f` if b3 was also sampled. 
+
+A trace forwarder could then use that data to fix the hierarchy. Possibly like this when sending to the `gatewayplay` participant:
+
+```diff
+3c3
+<   "parentId": "0562809467078eab",
+---
+>   "parentId": "26bd982d53f50d1f",
+11,13c11,12
+<     "sampled_keys": "b3,gatewayplay;parentId=26bd982d53f50d1f"
+<   },
+<   "shared": true
+---
+>     "linkedParentId": "0562809467078eab"
+>   }
+```
