@@ -7,7 +7,7 @@ After recording, these keys are passed to a Trace Forwarder who can easily dispa
 
 Here are some examples of sampling keys:
 
-* `gatewayplay`: I want to see 1 gateway request per second with a path expression `/play/*`. However, I only want data from the gateway and playback services.
+* `gatewayplay`: I want to see 50 gateway requests per second with a path expression `/play/*`. However, I only want data from the gateway and playback services.
 * `authcache`: I want to see up to 100 `authUser()` gRPC requests per second, but only between the auth service and its cache.
 
 The below design is made to drop into existing Zipkin sites and cause no breaks of the primary sampling logic. The fundamentals used are:
@@ -119,7 +119,7 @@ sampling: authcache;ttl=1
 The cache service triggers, decrements the ttl to 0, and appends `authcache` to `span.tags.sampled_keys` when reporting the span. The header injection logic knows to redact any ttl=0 fields from further propagation. In other words, no special logic is needed to redact authcache.
 
 ### gatewayplay
-I want to see 1 gateway request per second with a path expression `/play/*`. However, I only want data from the gateway and playback services.
+I want to see 50 gateway requests per second with a path expression `/play/*`. However, I only want data from the gateway and playback services.
 
 This use case is interesting because the trigger occurs at the same node that provisions the sampling key. Also, it involves skipping the `api` service, which may cause some technical concerns at the forwarding layer.
 
@@ -127,7 +127,7 @@ This use case is interesting because the trigger occurs at the same node that pr
 
 The gateway adds the sampling key `gatewayplay` to the `sampling` field. It attaches the requests per second parameter.
 ```
-sampling: gatewayplay;rps=1
+sampling: gatewayplay;rps=50
 ```
 
 As the gateway itself is also a participant, internally it triggers a sampling decision. If that decision is accept, then only the `gatewayplay` key is propagated. If it was drop, then the key is redacted. In other words, a sampling key could be added and deleted before ever being encoded as a header, when the node provisioning the sampling key is also a participant.
