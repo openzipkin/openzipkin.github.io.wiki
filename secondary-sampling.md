@@ -1,3 +1,6 @@
+## OLD COPY
+See https://github.com/openzipkin-contrib/zipkin-secondary-sampling/blob/master/docs/design.md
+
 ## Overview
 Secondary sampling allows participants to choose trace data from a request even when it is not sampled with B3. This is particularly important with customer support or triage in large deployments. Triggers occur based on propagated "sampling keys", human readable labels that identify an investigation or a topology of interest.
 
