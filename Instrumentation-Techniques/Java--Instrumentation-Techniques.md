@@ -130,62 +130,62 @@ When creating instrumentation code, it is important to be aware of source compat
 
 For example, consider this functional interface:
 ```java
-  public interface ProbabilityOfMethod<M> {
-    /** Returns null if there's no configured sampling probability of this method */
-    @Nullable Float get(M method);
-  }
+public interface ProbabilityOfMethod<M> {
+  /** Returns null if there's no configured sampling probability of this method */
+  @Nullable Float get(M method);
+}
 ```
 
 You design a sampler that uses this, and accepts it in a factory method.
 ```java
-  public static <M> DeclarativeSampler<M> create(ProbabilityOfMethod<M> probabilityOfMethod) {
+public static <M> DeclarativeSampler<M> create(ProbabilityOfMethod<M> probabilityOfMethod) {
 ```
 
 Then, someone adds an annotation that uses it.
 ```java
-  @Retention(RetentionPolicy.RUNTIME) public @interface Traced {
-    float sampleProbability() default 1.0f;
-  }
+@Retention(RetentionPolicy.RUNTIME) public @interface Traced {
+  float sampleProbability() default 1.0f;
+}
 ```
 
 Neat, as they can implement that sampler with a method reference like this:
 
 ```java
-  DeclarativeSampler<Traced> declarativeSampler = DeclarativeSampler.create(Traced::sampleProbability);
+DeclarativeSampler<Traced> declarativeSampler = DeclarativeSampler.create(Traced::sampleProbability);
 ```
 
 Later, they notice they want to add a condition to it. They change that call site after updating the annotation, implementing with a lambda instead:
 
 ```java
-  DeclarativeSampler<Traced> declarativeSampler =
+DeclarativeSampler<Traced> declarativeSampler =
     DeclarativeSampler.create(t -> t.enabled() ? t.sampleProbability() : null);
 ```
 
 Now, lets say the instrumentation authors want to support a different function, for example an integer based rate. They add a similar interface to the probability one:
 
 ```java
-  public interface ProbabilityOfMethod<M> {
-    /** Returns null if there's no configured sampling probability of this method */
-    @Nullable Float get(M method);
-  }
+public interface ProbabilityOfMethod<M> {
+  /** Returns null if there's no configured sampling probability of this method */
+  @Nullable Float get(M method);
+}
 
-  public interface RateOfMethod<M> {
-    /** Returns null if there's no configured sampling rate (in traces per second) of this method */
-    @Nullable Integer get(M method);
-  }
+public interface RateOfMethod<M> {
+  /** Returns null if there's no configured sampling rate (in traces per second) of this method */
+  @Nullable Integer get(M method);
+}
 ```
 
 At first thought, since these are different types, it may seem ok to just overload the factory method like so:
 ```java
-  public static <M> DeclarativeSampler<M> create(ProbabilityOfMethod<M> probabilityOfMethod) {
+public static <M> DeclarativeSampler<M> create(ProbabilityOfMethod<M> probabilityOfMethod) {
 --snip--
-  public static <M> DeclarativeSampler<M> create(RateOfMethod<M> rateOfMethod) {
+public static <M> DeclarativeSampler<M> create(RateOfMethod<M> rateOfMethod) {
 ```
 
 Everything would compile fine in the instrumentation codebase, api compat trackers show no problem, and probably this would get to a release. Sometime later, though, the end user would notice their code doesn't compile anymore. The "if statement" below creates a situation the compiler can't resolve.
 
 ```java
-  DeclarativeSampler<Traced> declarativeSampler =
+DeclarativeSampler<Traced> declarativeSampler =
     DeclarativeSampler.create(t -> t.enabled() ? t.sampleProbability() : null);
 ```
 
@@ -196,12 +196,12 @@ When designing apis, think of functional interfaces like you do generic collecti
 
 In the above example, instead of:
 ```java
-  public static <M> Builder<M> create(RateOfMethod<M> samplerForMethod) {
+public static <M> Builder<M> create(RateOfMethod<M> samplerForMethod) {
 ```
 
 Use a builder and name the parameter:
 ```java
-    public Builder probabilityOfMethod(ProbabilityOfMethod<M> probabilityOfMethod) {
+public Builder probabilityOfMethod(ProbabilityOfMethod<M> probabilityOfMethod) {
 ```
 
 This will make such a source compatibility problem improbable.
