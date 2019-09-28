@@ -41,6 +41,7 @@ builder.stream(INPUT_TOPIC, Consumed.with(Serdes.String(), Serdes.String()))
 TracingBuilder tracingBuilder = TracingBuilder.wrap(builder);
 KafkaStreams streams = new KafkaStreams(tracingBuilder.build(), props);
 ```
+
  * Or create custom Transformers (input / output) which will be responsible of span creation / end ? Not sure it's possible to inject headers like that but could be useful for operations without kafka send.
 
 ```java
@@ -49,6 +50,7 @@ builder.stream(INPUT_TOPIC, Consumed.with(Serdes.String(), Serdes.String()))
  .mapValues(val -> val + "_foo")
  .transform(() -> new TracingOutputTransformer<>(tracing))
  .to(OUTPUT_TOPIC);
+```
 
 It also seems we can't instrument KTables as they are stateful and don't accept .transform() operations (need to verify this).
 
