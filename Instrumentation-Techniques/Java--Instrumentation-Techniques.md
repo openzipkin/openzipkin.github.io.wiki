@@ -124,3 +124,84 @@ If a type, such as a DataSource, needs to be traced, and needs to match the same
 ### Tracing Unstable Libraries
 
 Libraries that break api can be risky to trace. For example, they might expose a forwarding helper, but rename a protected field supplied for that helper (even for good reason). If you used that field in your tracing decorator, it would then be pinned to the last version the field had the name mentioned. Sometimes libraries do this by mistake and will revert things like field renames. Sometimes these are intentional, correcting typos or similar. It is important to let projects know when their api drift impacts you as sometimes they aren't aware. From an instrumentation code POV, the impact can range from reduced use of library helpers to avoiding the helpers completely for other approaches such as proxies.
+
+### Methods that accept functional interfaces
+When creating instrumentation code, it is important to be aware of source compatibility when incrementally adding functionality. This issue can be complex with methods that accept functional interfaces.
+
+For example, consider this functional interface:
+```java
+  public interface ProbabilityOfMethod<M> {
+    /** Returns null if there's no configured sampling probability of this method */
+    @Nullable Float get(M method);
+  }
+```
+
+You design a sampler that uses this, and accepts it in a factory method.
+```java
+  public static <M> DeclarativeSampler<M> create(ProbabilityOfMethod<M> probabilityOfMethod) {
+```
+
+Then, someone adds an annotation that uses it.
+```java
+  @Retention(RetentionPolicy.RUNTIME) public @interface Traced {
+    float sampleProbability() default 1.0f;
+  }
+```
+
+Neat, as they can implement that sampler with a method reference like this:
+
+```java
+  DeclarativeSampler<Traced> declarativeSampler = DeclarativeSampler.create(Traced::sampleProbability);
+```
+
+Later, they notice they want to add a condition to it. They change that call site after updating the annotation, implementing with a lambda instead:
+
+```java
+  DeclarativeSampler<Traced> declarativeSampler =
+    DeclarativeSampler.create(t -> t.enabled() ? t.sampleProbability() : null);
+```
+
+Now, lets say the instrumentation authors want to support a different function, for example an integer based rate. They add a similar interface to the probability one:
+
+```java
+  public interface ProbabilityOfMethod<M> {
+    /** Returns null if there's no configured sampling probability of this method */
+    @Nullable Float get(M method);
+  }
+
+  public interface RateOfMethod<M> {
+    /** Returns null if there's no configured sampling rate (in traces per second) of this method */
+    @Nullable Integer get(M method);
+  }
+```
+
+At first thought, since these are different types, it may seem ok to just overload the factory method like so:
+```java
+  public static <M> DeclarativeSampler<M> create(ProbabilityOfMethod<M> probabilityOfMethod) {
+--snip--
+  public static <M> DeclarativeSampler<M> create(RateOfMethod<M> rateOfMethod) {
+```
+
+Everything would compile fine in the instrumentation codebase, api compat trackers show no problem, and probably this would get to a release. Sometime later, though, the end user would notice their code doesn't compile anymore. The "if statement" below creates a situation the compiler can't resolve.
+
+```java
+  DeclarativeSampler<Traced> declarativeSampler =
+    DeclarativeSampler.create(t -> t.enabled() ? t.sampleProbability() : null);
+```
+
+So, regardless of api compatability reports, the user experiences a source compatibility break due to the constraints of compile-time checking.
+
+### How to prevent this
+When designing apis, think of functional interfaces like you do generic collections, even if the compiler won't help you. Basically, you need to differentiate on method name. This means preferring against using them in factory methods unless certain there will not be a different choice later. The most defensive code would be to use method names that describe the functional interface.
+
+In the above example, instead of:
+```java
+  public static <M> Builder<M> create(RateOfMethod<M> samplerForMethod) {
+```
+
+Use a builder and name the parameter:
+```java
+    public Builder probabilityOfMethod(ProbabilityOfMethod<M> probabilityOfMethod) {
+```
+
+This will make such a source compatibility problem improbable.
