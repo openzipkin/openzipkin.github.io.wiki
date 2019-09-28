@@ -125,7 +125,7 @@ If a type, such as a DataSource, needs to be traced, and needs to match the same
 
 Libraries that break api can be risky to trace. For example, they might expose a forwarding helper, but rename a protected field supplied for that helper (even for good reason). If you used that field in your tracing decorator, it would then be pinned to the last version the field had the name mentioned. Sometimes libraries do this by mistake and will revert things like field renames. Sometimes these are intentional, correcting typos or similar. It is important to let projects know when their api drift impacts you as sometimes they aren't aware. From an instrumentation code POV, the impact can range from reduced use of library helpers to avoiding the helpers completely for other approaches such as proxies.
 
-### Methods that accept functional interfaces
+### Source compatibility hazards when methods accept functional interfaces
 When creating instrumentation code, it is important to be aware of source compatibility when incrementally adding functionality. This issue can be complex with methods that accept functional interfaces.
 
 For example, consider this functional interface:
@@ -191,7 +191,7 @@ Everything would compile fine in the instrumentation codebase, api compat tracke
 
 So, regardless of api compatability reports, the user experiences a source compatibility break due to the constraints of compile-time checking.
 
-### How to prevent this
+#### How to prevent this
 When designing apis, think of functional interfaces like you do generic collections, even if the compiler won't help you. Basically, you need to differentiate on method name. This means preferring against using them in factory methods unless certain there will not be a different choice later. The most defensive code would be to use method names that describe the functional interface.
 
 In the above example, instead of:
