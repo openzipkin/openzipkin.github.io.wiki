@@ -77,8 +77,8 @@ The following complicates this:
    * Ex Spring's BeanPostProcessor allows code to modify or replace a provided Bean. Some call sites expect the bean to be a concrete type and result in a ClassCastException if not. One example is DataSourceJmxConfiguration, which special-cases Hikari's DataSource.
  * Supporting multiple incompatible major versions
    * It can seem tempting to address the same code with a single type. However, if a type changes incompatibly due to a major version change, explicit trace handlers may need to be in separate artifacts.
- * Libraries that break api routinely
-   * Some libraries don't make api compatibility guarantees or break those guarantees. For example, a java interface could have a change that removes adds or renames a method or protected field in a minor or even patch release.
+ * Libraries that break API routinely
+   * Some libraries don't make API compatibility guarantees or break those guarantees. For example, a java interface could have a change that removes adds or renames a method or protected field in a minor or even patch release.
 
 An indirect approach is to use proxies, AOP or bytecode manipulation to achieve the goal. Explaining the pros and cons between these approaches is better for a different document. Here's an example of using AOP for the same operation as above:
 
@@ -102,7 +102,7 @@ final class SpanCompletionMethodInterceptor implements MethodInterceptor {
 
 The indirect approach is by definition more insulated from library code, and has some general complications:
 
- * Usually implies adding a library (such as aspectj) or changing the bootstrap (like adding an bytecode manipulation agent)
+ * Usually implies adding a library (such as AspectJ) or changing the bootstrap (like adding an bytecode manipulation agent)
    * A typical instrumentation goal is to add the least extra dependencies to an app as possible. Also some AOP libraries can conflict with user code.
  * While possible to use reflection as opposed to AOP or a bytecode manipulation agent, often overhead is a problem.
    * Reflective calls are inherently more expensive, and efficient use of reflection is more advanced.
@@ -123,7 +123,7 @@ If a type, such as a DataSource, needs to be traced, and needs to match the same
 
 ### Tracing Unstable Libraries
 
-Libraries that break api can be risky to trace. For example, they might expose a forwarding helper, but rename a protected field supplied for that helper (even for good reason). If you used that field in your tracing decorator, it would then be pinned to the last version the field had the name mentioned. Sometimes libraries do this by mistake and will revert things like field renames. Sometimes these are intentional, correcting typos or similar. It is important to let projects know when their api drift impacts you as sometimes they aren't aware. From an instrumentation code POV, the impact can range from reduced use of library helpers to avoiding the helpers completely for other approaches such as proxies.
+Libraries that break API can be risky to trace. For example, they might expose a forwarding helper, but rename a protected field supplied for that helper (even for good reason). If you used that field in your tracing decorator, it would then be pinned to the last version the field had the name mentioned. Sometimes libraries do this by mistake and will revert things like field renames. Sometimes these are intentional, correcting typos or similar. It is important to let projects know when their api drift impacts you as sometimes they aren't aware. From an instrumentation code POV, the impact can range from reduced use of library helpers to avoiding the helpers completely for other approaches such as proxies.
 
 ### Source compatibility hazards when methods accept functional interfaces
 When creating instrumentation code, it is important to be aware of source compatibility when incrementally adding functionality. This issue can be complex with methods that accept functional interfaces.
@@ -131,7 +131,7 @@ When creating instrumentation code, it is important to be aware of source compat
 For example, consider this functional interface:
 ```java
 public interface ProbabilityOfMethod<M> {
-  /** Returns null if there's no configured sampling probability of this method */
+  /** Returns null if there's no configured sample probability of this method */
   @Nullable Float get(M method);
 }
 ```
@@ -165,12 +165,12 @@ Now, lets say the instrumentation authors want to support a different function, 
 
 ```java
 public interface ProbabilityOfMethod<M> {
-  /** Returns null if there's no configured sampling probability of this method */
+  /** Returns null if there's no configured sample probability of this method */
   @Nullable Float get(M method);
 }
 
 public interface RateOfMethod<M> {
-  /** Returns null if there's no configured sampling rate (in traces per second) of this method */
+  /** Returns null if there's no configured sample rate (in traces per second) of this method */
   @Nullable Integer get(M method);
 }
 ```
@@ -189,14 +189,14 @@ DeclarativeSampler<Traced> declarativeSampler =
     DeclarativeSampler.create(t -> t.enabled() ? t.sampleProbability() : null);
 ```
 
-So, regardless of api compatability reports, the user experiences a source compatibility break due to the constraints of compile-time checking.
+So, regardless of API compatibility reports, the user experiences a source compatibility break due to the constraints of compile-time checking.
 
 #### How to prevent this
-When designing apis, think of functional interfaces like you do generic collections, even if the compiler won't help you. Basically, you need to differentiate on method name. This means preferring against using them in factory methods unless certain there will not be a different choice later. The most defensive code would be to use method names that describe the functional interface.
+When designing APIs, think of functional interfaces like you do generic collections, even if the compiler won't help you. Basically, you need to differentiate on method name. This means preferring against using them in factory methods unless certain there will not be a different choice later. The most defensive code would be to use method names that describe the functional interface.
 
 In the above example, instead of:
 ```java
-public static <M> Builder<M> create(RateOfMethod<M> samplerForMethod) {
+public static <M> Builder<M> create(ProbabilityOfMethod<M> probabilityOfMethod) {
 ```
 
 Use a builder and name the parameter:
