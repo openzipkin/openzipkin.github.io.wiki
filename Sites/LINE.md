@@ -1,9 +1,9 @@
 ## Introduction and Scope
 
-At LINE, we have few hundreds of engineers on dozens of teams managing dozens of services. 1.5 engineer works on distributed tracing. Almost all services are in Java, some are in Erlang.
+At LINE, we have few thousands of engineers on hundreds of teams managing thousands of services. 1.5 engineer works on distributed tracing. Almost all services are in Java, some are in Erlang.
 
 At LINE, we use <5% of infra cost and <1% of human cost to maintain our observability stack includes:
-  * Metrics (~ 50 millions metrics) (in-house build using opentsdb / mysql)
+  * Metrics (~ 200 millions metrics/minutes) (in-house tsdb (prev opentsdb/mysql))
   * Logging (in-house build using elasticsearch)
   * Tracing (Using openzipkin)
 
@@ -34,7 +34,7 @@ API is a simple thrift service with a union of two fields
 
 ### Data store and aggregation
 
-Elasticsearch cluster - 6 nodes on physical machines with xeon CPUs, 32GB ram, 6 SAS HDDs each
+Elasticsearch cluster - 10 nodes on physical machines with xeon CPUs, 64GB ram, big SSD (NvME each)
  * Use elasticsearch’s Curator tool with cron to clean up indexes that are more than a week old
  * Monitoring API server uses zipkin’s elasticsearch-storage to write spans into elasticsearch with no extra processing.
  * Best effort - randomly lost spans will be lost (no separate storage like kafka)
@@ -50,9 +50,9 @@ Eventually want to instrument all servers - currently only instrumenting one tea
 
 Will need erlang instrumentation
 
-## Current Status (10-2018)
+## Current Status (10-2019)
 
--   Ingest rate is around 8000 spans per sec
+-   Ingest rate is around 30000 spans per sec
 
 ## Service name
 
