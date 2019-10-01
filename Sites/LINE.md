@@ -1,6 +1,4 @@
-## LINE
-
-### Introduction and Scope
+## Introduction and Scope
 
 At LINE, we have few hundreds of engineers on dozens of teams managing dozens of services. 1.5 engineer works on distributed tracing. Almost all services are in Java, some are in Erlang.
 
@@ -12,9 +10,9 @@ At LINE, we use <5% of infra cost and <1% of human cost to maintain our observab
 Primary integration point with zipkin is [armeria](https://github.com/line/armeria), which has native support for instrumenting server and client requests.
   * Some users using spring sleuth, and some using envoy to send span
 
-### System Overview
+## System Overview
 
-#### Instrumentation
+### Instrumentation
 
 * Use Brave for instrumentation.
 * Most instrumentation happens within armeria, which instruments server and client requests.
@@ -22,7 +20,7 @@ Primary integration point with zipkin is [armeria](https://github.com/line/armer
 * Custom brave adapters have been implemented for data stores like redis, mongo.
 * Custom reporter that uses armeria RPC-over-HTTP2 (Thrift) to send spans
 
-#### Data ingestion
+### Data ingestion
 Primary transport is normal HTTP2, as used by armeria for RPC
 
 Monitoring API server between all instrumented servers and the data store.
@@ -34,7 +32,7 @@ API is a simple thrift service with a union of two fields
   * binary encoded\_spans - Spans that have already been serialized as a list of zipkin thrift spans. This would be the result of using zipkin-java’s ThriftCodec. This field is prefered for languages with good implementations of zipkin already.
   * `<zipkin2.Span>` spans - Spans that can be filled in by filling in generated language code. This should be useful for languages that don’t have implementations of zipkin as they can just fill in the generated code without worrying about duplicating models + business logic. Not used yet, but probably would be used from erlang.
 
-#### Data store and aggregation
+### Data store and aggregation
 
 Elasticsearch cluster - 6 nodes on physical machines with xeon CPUs, 32GB ram, 6 SAS HDDs each
  * Use elasticsearch’s Curator tool with cron to clean up indexes that are more than a week old
@@ -44,7 +42,7 @@ Elasticsearch cluster - 6 nodes on physical machines with xeon CPUs, 32GB ram, 6
 
 UI part: we created <a href="https://github.com/line/zipkin-lens" class="uri" class="external-link">https://github.com/line/zipkin-lens</a> to fit our usage and and moved it to openzipkin.
 
-### Goals
+## Goals
 
 Best effort - as long as latency investigation can happen, occasional broken traces isn’t a big deal.
 
@@ -52,15 +50,15 @@ Eventually want to instrument all servers - currently only instrumenting one tea
 
 Will need erlang instrumentation
 
-### Current Status (10-2018)
+## Current Status (10-2018)
 
 -   Ingest rate is around 8000 spans per sec
 
-### Service name
+## Service name
 
 At LINE, service name is created freely by our users. Mostly user likely to create service name to represent their cluster purpose, like "bot-frontend-service" or "shop-ownership-service". 
 
-### Site-specific tags
+## Site-specific tags
 
 The following are span tags we frequently use in indexing or aggregation
 
