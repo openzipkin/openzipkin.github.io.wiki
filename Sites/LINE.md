@@ -52,7 +52,7 @@ Will need erlang instrumentation
 
 ## Current Status (10-2019)
 
--   Ingest rate is around 30000 spans per sec
+-   Ingest rate is around 50000 spans per sec
 
 ## Service name
 
