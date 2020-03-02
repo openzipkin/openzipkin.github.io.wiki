@@ -7,3 +7,4 @@ Zipkin is somewhat feature conservative due to the amount of effort involved to 
   * [Messaging instrumentation abstraction](Messaging-instrumentation-abstraction)
   * [Site-specific Tags](Site-specific-Tags)
   * [Secondary Sampling](https://github.com/openzipkin-contrib/zipkin-secondary-sampling/blob/master/docs/design.md)
+  * [Data store tracing](Data-store-tracing)
