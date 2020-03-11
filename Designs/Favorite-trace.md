@@ -6,9 +6,9 @@ It'd be great to be able to just click a button and have the current trace persi
 
 ## Past efforts
 
-* Add static trace rendering page: https://github.com/apache/incubator-zipkin/pull/73
-* Add "save a trace" functionality: https://github.com/apache/incubator-zipkin/issues/1093
-* Save trace to permanent store: https://github.com/apache/incubator-zipkin/pull/1747
+* Add static trace rendering page: https://github.com/openzipkin/zipkin/pull/73
+* Add "save a trace" functionality: https://github.com/openzipkin/zipkin/issues/1093
+* Save trace to permanent store: https://github.com/openzipkin/zipkin/pull/1747
 
 This topic has been brought up before. The most common complaints against those proposals were people worried about having to double their infrastructure, companies not mounting the write API in a place reachable from the UI and how you'd then query the save data.
 
@@ -66,4 +66,4 @@ Since this would be disabled by default you would not notice any difference. If 
 
 I don't think this solution will add a lot of burden to sites (or maintainers). Yes, companies that don't expose the write API or are unwilling to run a second zipkin server won't be able to use this, but in my opinion this should handle the most common case with the least amount of work for everyone.
 
-Abandoning the effort in an attempt to come up with something that will satisfy everyone (which is what happened with https://github.com/apache/incubator-zipkin/pull/1747) doesn't really benefit anyone since it will just get abandoned again. I'm much more in favor of doing something that will work for most and then handle the specific corner cases in a second time.
+Abandoning the effort in an attempt to come up with something that will satisfy everyone (which is what happened with https://github.com/openzipkin/zipkin/pull/1747) doesn't really benefit anyone since it will just get abandoned again. I'm much more in favor of doing something that will work for most and then handle the specific corner cases in a second time.
