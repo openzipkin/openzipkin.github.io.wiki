@@ -49,6 +49,70 @@ The following are functions that parse data, noted for whether they are default 
 | broker_name  | true     | span.remote_service_name | | kafka, jms |
 | protocol | true | span.tags.messaging.protocol | Messaging protocol and version e.g. kafka, jms, stomp, amqp | |
 
+### Producer
+
+```ascii
++------------------------+   +------+    +---------+
+|                        |   |      |    |         |
+| prepare/business-logic +-->+ send +--->+ channel |
+|                        |   |      |    |         |
++------------------------+   +------+    +---------+
+```
+
+Scenarios:
+
+- `send(message)` when business logic has a parent context.
+- `send(message)` where message has context injected on the carrier. i.e. there is a `consumer` before `producer`.
+
+### Consumer
+
+```ascii
++---------+      +--------------+      +------------------------+
+|         |      |              |      |                        |
+| channel +----->+ poll/receive +----->+ process/business-logic |
+|         |      |              |      |                        |
++---------+      +--------------+      +------------------------+
+```
+
+#### Scenario: Receiving a message with context injected
+
+When `receive(message)` when message/carrier has trace context injected. i.e. there is a `producer` before `consumer`. 
+
+#### Scenario: Receiving a message with no context injected
+
+When `receive(message)` when message/carrier does not have context available.
+
+#### Scenario: Consuming vs. Processing
+
+There is a gap between messages received on the consumer-side, and 
+processing logic applied.
+
+Also, not necessarially all messages consumed are processed.
+
+> @adriancole mentioned on gitter: for example, if there's a bulk pull of 2000 and only 20 are processed
+>   @jeqo: a flag could be added to avoid creating `consume` spans when users want to create/continue traces from a subset of the incoming messages.
+>
+> `producer:send -> ] [ -> consumer:poll -> processor:process` when flag=true with context
+>  
+> `consumer:poll -> processor:process` when flag=true and msg without context 
+>
+> `producer:send -> ] [ -> ... processor:process` when flag=false and msg with context
+>  
+> `processor:process` when flag=false when msg without context  
+
+
+#### Scenario: Receiving a batch of messages
+
+When receiving a batch of messages when polling (e.g. Kafka Consumer poll). 
+
+This scenario is no different from previous ones, but it can combine 2 previous ones when receiving a batch (e.g. some messages with trace context injected and other without).
+
+> @jeqo: currently we are doing shared root span per partition batch which could make sense for very edge cases, but I don't think it should be default, and could be supported on the processor side if a flag to not create `consume` spans is in place.
+
+#### Scenario: Control Continuation of Traces
+
+> @jeqo: ref:<https://github.com/openzipkin/brave/issues/1039> I believe this feature could be key when instrumenting dataflows (...-consume-producer-consume-producer-...) as these usually involve `flat maps` that cause very big, and hard to grasp, traces. I envision a capability to _break_ traces at some point, but keeping "links" between them. 
+
 ## Design Concerns
 
 ### Thread disconnect between message consumption and processing
