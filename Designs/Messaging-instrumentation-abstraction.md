@@ -59,10 +59,13 @@ The following are functions that parse data, noted for whether they are default 
 +------------------------+   +------+    +---------+
 ```
 
-Scenarios:
+#### Scenario: Sending a message when trace context is available 
 
-- `send(message)` when business logic has a parent context.
-- `send(message)` where message has context injected on the carrier. i.e. there is a `consumer` before `producer`.
+When `send(message)` when business logic has a parent context. This is the most common case where `send(message)` call happens inside context with an active Span.
+
+#### Scenario: Sending a message when trace context is injected on the carrier
+
+When `send(message)` where message has context injected on the carrier. i.e. there is a `consumer` before `producer`. This should allow to chain producers and consumers.
 
 ### Consumer
 
@@ -146,3 +149,22 @@ In kafka, for client-side there are interceptors that [Brave is using](github.co
 Without this abstraction it's curenntly difficult to hook into how the kafka cluster works.
 
 In general, it's still an open question how to represent spans from the broker side as these are not `consumer` spans per se.
+
+### Clean context from Message Carrier
+
+> ref: <https://github.com/openzipkin/brave/pull/1047>
+
+Draft to explore refactoring the approached used on messaging instrumentation (1) where context is first extracted _and_ cleared from headers to later inject if needed, to an approach (2) where context is extracted to later clear context form headers if needed to then inject.
+
+Messaging instrumentation has mainly 2 features on consumer side: `onConsume` that under (1) it extracts and clear headers, start/finish on-consume span, and injects context. And `nextSpan` that under (2) it extracts and clear headers, and creates a span from extracted context.
+
+Current effects of approach (1):
+- By clearing context after extracting we make sure context is not "leaked" and propagated downstream. 
+  - On `on-consume` feature we eventually inject context again, then this is not as critical. 
+  - On `nextSpan` feature this restrict users to have only one child from `onConsume` span as we remove headers. This (potentially) could restrict users on how to continue a trace. There could be scenarios where users do a batch of operations after a message is consumed, requiring multiple spans to be created from `onConsume` span.
+
+Following approach (2) we can allow users to continue `onConsume` span multiple times.
+
+A side-effect of approach (2) is to reduce impact on current JMS consumer implementation:
+- JMS consumed message properties (i.e. headers) need to be "resetted" before injecting context. This currently requires to cache non-context properties, reset all properties, and write non-context properties again. All these to inject context later. Under approach (1) we do the reset after extracting context, to at the end of instrumentation inject new context, impacting both features `onConsume` and `nextSpan`
+- With approach (2) we can move reset logic right before injecting. By doing this only `onConsume` we remove this overhead from `nextSpan` feature.
