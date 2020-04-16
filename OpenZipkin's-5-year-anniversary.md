@@ -61,6 +61,11 @@ TODO:
 
 ### New UI
 
+As of version [2.20](https://github.com/openzipkin/zipkin/releases/tag/2.20.0) Lens became the new default UI for Zipkin, replacing the "[classic](https://github.com/openzipkin-attic/zipkin-classic)" UI: 
+
+<img height="200" alt="Lens" src="https://user-images.githubusercontent.com/193792/79449706-03213380-7fe4-11ea-9dbf-f6889d35766f.png">  
+
+ 
 TODO: short description and link to switching to lens as still most don't know this happened!
 
 ### Project Updates
