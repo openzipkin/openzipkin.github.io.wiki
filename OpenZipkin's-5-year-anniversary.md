@@ -55,9 +55,13 @@ To sum it up, Zipkin is constantly refreshed by friends who support and mentor e
 
 ## What's new this year
 
+There's always a lot going on, and most of the highlights you can find out via [Twitter](https://twitter.com/zipkinproject) or watching projects of interest. Here's a few neat things you might have missed!
+
 ### New Committer
 
-TODO:
+The [European Commission](https://ec.europa.eu/) is a Zipkin site whose tracing team operates from Brussels. While this is a relatively new site, its lead [Jorg Heymans](https://github.com/jorgheymans) is no stranger to Zipkin. Jorg began contributing nearly 3 years ago, starting in the Brave (java tracer) project, but eventually working on the server as well. He's contributed to boring and exciting features, from documentation and spring XML to gRPC and Kafka Streams. He helped us slim down the server build by replumbing the entire logging infrastructure. Recently, you'll notice our issues list is a lot smaller. Despite having 3000 issues contributed since the beginning of Zipkin, less than 200 remain with huge thanks to Jorg and his thoughtful responses.
+
+You can see the formal invitation of Jorg to the core team [here](https://groups.google.com/d/msg/zipkin-dev/LfXyuVkSTSI/pk5-RrjODwAJ)
 
 ### New UI
 
