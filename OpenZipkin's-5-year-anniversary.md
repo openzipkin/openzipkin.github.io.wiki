@@ -21,13 +21,25 @@ The "Moving Zipkin out in the open" email transformed into a new GitHub org [Ope
 
 For the last 5 years, OpenZipkin transformed the server experience. [Zoltán](https://github.com/abesto) reinvented our DevOps experience, leading to a Dockerized build, fully automated release process, Prometheus integration and our website. After the community decided collectively to use Java, Adrian (then at Pivotal) led a [Spring Boot](https://github.com/spring-projects/spring-boot) rewrite of the server. Later Adrian and [Rag](https://github.com/anuraaga) rewrote the I/O subsystems using the high performance [Armeria](https://github.com/line/armeria) library. Meanwhile, we wanted cross language support to be excellent. The core team painstakingly reverse engineered and documented the [B3 header format](https://github.com/openzipkin/b3-propagation) as well the historical Thrift data format. Then, OpenZipkin created the most widely supported tracing format [Zipkin v2](https://github.com/openzipkin/zipkin-api/blob/master/zipkin2-api.yaml) and a simplified 'b3' single header format. The UI was refreshed two times, first by Eirik, who converted it into pure Javascript, then by [Raja](https://github.com/zeagord) who renovated it further. Most recently, [Igarashi](https://github.com/tacigar) from LINE rewrote the UI, while [Seo-yeon](https://github.com/syleeeee) (also from LINE) led a [website](https://zipkin.io/) and logo refresh.
 
+<img height="200" alt="logo" src="https://github.com/openzipkin/openzipkin.github.io/blob/master/public/img/logo_png/zipkin_horizontal.png">
+
 Instrumentation side was a similar combination of overhaul and new. With [Jordi](https://github.com/jcarres-mdsol) on point, folks at Medidata re-owned the abandoned [zipkin-ruby](https://github.com/openzipkin/zipkin-ruby). [PH](https://github.com/fedj) at Criteo donated [zipkin4net](https://github.com/openzipkin/zipkin4net), something later also re-owned also by Medidata. Eirik created [zipkin-js](https://github.com/openzipkin/zipkin-js) currently led by [José Carlos](https://github.com/jcchavezs). José Carlos invented [zipkin-php](https://github.com/openzipkin/zipkin-php) and co-leads [zipkin-go](https://github.com/openzipkin/zipkin-go) invented by [Bas](https://github.com/basvanbeek). Kristof retired from [Brave](https://github.com/openzipkin/brave), but it's in good hands you'll see Adrian, [Jorge](https://github.com/jeqo), [Jorg](https://github.com/jorgheymans) and Rag ever present on Java tracing. Incidentally, Brave is the most starred distributed-tracing client library on GitHub today!
 
 We also have deep integrations run by the community. Kafka is not just a traced technology, but also a transport to move traces. There are too many to thank, but notably Jorge leads all things Kafka for us. [Tommy](https://github.com/shakuzen) weaved in our RabbitMQ integration. Cassandra remains an solid storage option, particularly high throughput sites. Mick and [Lance](https://github.com/llinder) are behind most of the thought work there. Elasticsearch support has been a continual effort, created and endured even today by Rag. Rag also co-leads [zipkin-gcp](https://github.com/openzipkin/zipkin-gcp/) with the Spring Cloud GCP team at Google, as well [zipkin-aws](https://github.com/openzipkin/zipkin-aws/) originally created by Lance and [Brian](https://github.com/devinsba).
 
-The core Zipkin team held workshops and pow-wows, in some cases leading and other cases following other end users. We transformed our support model from google groups and 7 accounts on IRC in 2015 to an online community of over 2000 on [Gitter](https://gitter.im/openzipkin/zipkin). Jorg is on constant watch for issues, recently getting us under 200 on our main repo (which has had over 3000 issues to date!). Jorg and Tommy also keep a keen eye on our docs, to help ensure they are readable by those who read docs :D 
+The core Zipkin team held workshops and pow-wows. Pow-wows are a special meeting, typically at an end user site. We spend long days on technical topics everyone is interested in, and enjoy the time between topics.
 
-In short, Zipkin is constantly refreshed by volunteers who support and mentor each other: the site-centric spirit is as real today as when it started 5 years ago.
+For example, Expedia welcomed the core team, and not yet core team like [Daniele](https://github.com/drolando) to a Haystack+Zipkin pow-wow in Delhi:
+<img height="200" alt="pow-wow expedia" src="https://user-images.githubusercontent.com/64215/79433572-dda22300-7fff-11ea-878f-dc2318ba40e3.jpg">
+
+Other times, they are informal gatherings near conferences such as this time in Sitges:
+<img height="200" alt="pow-wow sitges" src="https://user-images.githubusercontent.com/64215/79434483-0971d880-8001-11ea-8614-fe548664425b.jpg">
+
+You can read more about our pow-wows and workshops [here](https://github.com/openzipkin/openzipkin.github.io/wiki/Workshops).
+
+Beyond face-to-face, we transformed our support model from google groups and 7 accounts on IRC in 2015 to an online community of over 2000 on [Gitter](https://gitter.im/openzipkin/zipkin). Jorg is on constant watch for issues, recently getting us under 200 on our main repo (which has had over 3000 issues to date!). Jorg and Tommy also keep a keen eye on our docs, to help ensure they are readable by those who read docs :D 
+
+To sum it up, Zipkin is constantly refreshed by volunteers who support and mentor each other: the site-centric spirit is as real today as when it started 5 years ago.
 
 ## What's new this year
 
