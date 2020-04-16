@@ -25,11 +25,16 @@ Instrumentation side was a similar combination of overhaul and new. With [Jordi]
 
 We also have deep integrations run by the community. Kafka is not just a traced technology, but also a transport to move traces. There are too many to thank, but notably Jorge leads all things Kafka for us. [Tommy](https://github.com/shakuzen) weaved in our RabbitMQ integration. Cassandra remains an solid storage option, particularly high throughput sites. Mick and [Lance](https://github.com/llinder) are behind most of the thought work there. Elasticsearch support has been a continual effort, created and endured even today by Rag. Rag also co-leads [zipkin-gcp](https://github.com/openzipkin/zipkin-gcp/) with the Spring Cloud GCP team at Google, as well [zipkin-aws](https://github.com/openzipkin/zipkin-aws/) originally created by Lance and [Brian](https://github.com/devinsba).
 
-Being a community is more than code. We get together with end users and conferences, and we also hold workshops and pow-wows. Pow-wows are a special meeting, typically at an end user site. We spend long days on technical topics everyone is interested in, and enjoy the time between topics.
+Being a community is more than code. We get together with end users and conferences, and we also hold workshops and pow-wows. One fun fact is that Tokyo is the site of the [first Zipkin user group in the world](https://zipkin.connpass.com/), led by [Maki-san](https://github.com/making). Japan is a center for Zipkin, including LINE, who we often meet with.
 
-One fun fact is that Tokyo is the site of the [first Zipkin user group in the world](https://zipkin.connpass.com/), led by [Maki-san](https://github.com/making). Japan is a center for Zipkin, including LINE, who we often meet with.
+We've had meetups in other places, too [Apache SkyWalking](https://skywalking.apache.org/) team held the first Zipkin meetup in China. Plus, not only did we get to see service graphs that look like noodles, we got to eat them, too!
 
-Here's us meeting in Fukuoka along with [Jason from Haystack](https://github.com/bulicekj). A major contributor [Koji](https://github.com/kojilin) from LINE organized this so we have a place to hash out some technical problems face to face.
+<img height="200" alt="skywalking" src="https://user-images.githubusercontent.com/64215/79455389-5fee0f80-801f-11ea-9888-ba30266ec231.jpg">
+<img height="200" alt="skywalking dinner" src="https://user-images.githubusercontent.com/64215/79455124-f53cd400-801e-11ea-9f0a-c230ec07fbba.jpg">
+
+Pow-wows are a special meeting, typically at an end user site. We spend long days on technical topics everyone is interested in, and enjoy the time between topics.
+
+Here's a pow-wow in Fukuoka along with [Jason from Haystack](https://github.com/bulicekj). A major contributor [Koji](https://github.com/kojilin) from LINE organized this so we have a place to hash out some technical problems face to face.
 
 <img height="200" alt="fukuoka" src="https://user-images.githubusercontent.com/64215/79439016-e4806400-8006-11ea-89e9-37f79e68ba85.jpg">
 
@@ -42,7 +47,7 @@ Other times, they are informal gatherings with near zero planning, such as this 
 
 We also run or join other people's working groups, such as [Naver Pinpoint](https://github.com/naver/pinpoint) (well deserved dinner on the left!). This lets us not not only learn from the hosts, but learn from other smart friends they invite such as [Jaana](https://github.com/rakyll) (holding the camera) and [William](https://github.com/autoletics/) (furiously studying here). As you'll notice Karaoke is a trend.
 
-<img height="200" alt="naver karaoke" src="https://user-images.githubusercontent.com/64215/79437536-e2b5a100-8004-11ea-8418-e9a615abe4d1.jpg">
+<img height="200" alt="naver" src="https://user-images.githubusercontent.com/64215/79437536-e2b5a100-8004-11ea-8418-e9a615abe4d1.jpg">
 <img height="200" alt="naver karaoke" src="https://user-images.githubusercontent.com/64215/79435993-e7795580-8002-11ea-9609-7e89c4460a32.jpg">
 
 You can read more about our pow-wows and workshops [here](https://github.com/openzipkin/openzipkin.github.io/wiki/Workshops).
