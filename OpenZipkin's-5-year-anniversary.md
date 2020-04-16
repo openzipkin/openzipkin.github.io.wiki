@@ -1,6 +1,6 @@
 * This is not yet complete *
 
-Today, March 16, 2020, we celebrate 5 years since [Eirik Sletteberg](https://github.com/eirslett) clicked send on the pivotal [Moving Zipkin out in the open](https://groups.google.com/d/msg/zipkin-dev/hug_bWIqdLY/gli4Qe1RrQAJ) email. Below will discuss why this email was special, and how its spirit impacts us positively today. We'll review what OpenZipkin is and the major accomplishments of the last five years. We'll close with some recent developments in 2020.
+Today, April 16, 2020, we celebrate 5 years since [Eirik Sletteberg](https://github.com/eirslett) clicked send on the pivotal [Moving Zipkin out in the open](https://groups.google.com/d/msg/zipkin-dev/hug_bWIqdLY/gli4Qe1RrQAJ) email. Below will discuss why this email was special, and how its spirit impacts us positively today. We'll review what OpenZipkin is and the major accomplishments of the last five years. We'll close with some recent developments in 2020.
 
 If you want to chat with us about the project, we're always available on [Gitter](https://gitter.im/openzipkin/zipkin). If you are a fan, make sure you [star our main repository](https://github.com/openzipkin/zipkin/stargazers).
 
