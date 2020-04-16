@@ -1,3 +1,5 @@
+* This is not yet complete *
+
 Today, March 16, 2020, we celebrate 5 years since [Eirik Sletteberg](https://github.com/eirslett) clicked send on the pivotal [Moving Zipkin out in the open](https://groups.google.com/d/msg/zipkin-dev/hug_bWIqdLY/gli4Qe1RrQAJ) email. This is a special notice with some recent wins in the ecosystem that happened in the last month. However, it is worthwhile mentioning why this email was special.
 
 ## Why was this email important?
