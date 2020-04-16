@@ -32,13 +32,14 @@ Being a community is more than code. We get together with end users and conferen
 One fun fact is that Tokyo is the site of the [first Zipkin user group in the world](https://zipkin.connpass.com/). Japan is a center for Zipkin, including LINE, who we often meet with.
 
 Here's us meeting in Fukuoka along with [Jason from Haystack](https://github.com/bulicekj). A major contributor [Koji](https://github.com/kojilin) from LINE organized this so we have a place to hash out some technical problems face to face.
-https://user-images.githubusercontent.com/64215/79439016-e4806400-8006-11ea-89e9-37f79e68ba85.jpg
+
+<img height="200" alt="fukuoka" src="https://user-images.githubusercontent.com/64215/79439016-e4806400-8006-11ea-89e9-37f79e68ba85.jpg">
 
 Expedia also welcomed the core team, and not yet core team like [Daniele](https://github.com/drolando) to a Haystack+Zipkin pow-wow in Delhi:
 
 <img height="200" alt="pow-wow expedia" src="https://user-images.githubusercontent.com/64215/79433572-dda22300-7fff-11ea-878f-dc2318ba40e3.jpg">
 
-Other times, they are informal gatherings near conferences such as this time in Sitges:
+Other times, they are informal gatherings with near zero planning, such as this time in Sitges:
 <img height="200" alt="pow-wow sitges" src="https://user-images.githubusercontent.com/64215/79434483-0971d880-8001-11ea-8614-fe548664425b.jpg">
 
 We also run or join other people's working groups, such as [Naver Pinpoint](https://github.com/naver/pinpoint) (well deserved dinner on the left!). This lets us not not only learn from the hosts, but learn from other smart friends they invite such as [Jaana](https://github.com/rakyll) (holding the camera) and [William](https://github.com/autoletics/) (furiously studying here). As you'll notice Karaoke is a trend.
