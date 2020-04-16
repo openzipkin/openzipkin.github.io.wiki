@@ -73,6 +73,9 @@ Below is a real trace from Yelp on the most recent version of Zipkin's new (Lens
 
 <img height="200" alt="Lens dependencies" src="https://user-images.githubusercontent.com/193792/79454012-cc025080-7fea-11ea-9fc9-37773bab5f5d.png">
 
+
+While [Igarashi](https://github.com/tacigar) spent over a year developing the [Lens] UI (based on an internal UI at [LINE](https://engineering.linecorp.com/)), it is now a team project. You'll see many contributions by co-lead [Rag](https://github.com/anuraaga), as well sporadic contributions by volunteers with something to add.
+
 ### Project Updates
 
 * [brave](https://github.com/openzipkin/brave/releases/tag/5.11.2) (Java) has new apis for Baggage (request scoped properties)
