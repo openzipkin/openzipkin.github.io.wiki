@@ -17,5 +17,14 @@ The "Moving Zipkin out in the open" email transformed into a new GitHub org [Ope
 
 For the last 5 years, OpenZipkin transformed the server experience: dockerized the build, rewrote the server and the UI, and created the most widely supported tracing format [Zipkin v2](https://github.com/openzipkin/zipkin-api/blob/master/zipkin2-api.yaml). OpenZipkin supported existing tracing libraries and designed completely fresh ones such as [zipkin-go](https://github.com/openzipkin/zipkin-go) and [zipkin-php](https://github.com/openzipkin/zipkin-php). The community members held workshops and pow-wows, leading to or influencing much of the distributed tracing ecosystem as a whole. Throughout these years, OpenZipkin transformed online support from 7 accounts on IRC in 2015 to the over 2000 on [Gitter](https://gitter.im/openzipkin/zipkin) today. Volunteers continue to run, support and mentor each other: the site-centric spirit is as real today as when it started 5 years ago.
 
-## What's new recently
+## What's new this year
 
+### New Committer
+
+### New UI
+
+TODO: short description and link to switching to lens as still most don't know this happened!
+
+### Project Updates
+
+TODO: links to last release notes with one-line summary
