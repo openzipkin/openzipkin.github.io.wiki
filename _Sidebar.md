@@ -1,4 +1,5 @@
 * [Home](Home)
+* [Announcements](Announcements)
 * [Designs](Designs)
 * [Instrumentation Techniques](Instrumentation-Techniques)
 * [LastMonthInZipkin](LastMonthInZipkin)
