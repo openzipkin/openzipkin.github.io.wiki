@@ -43,6 +43,7 @@ Expedia also welcomed the core team, and not yet core team like [Daniele](https:
 <img height="200" alt="pow-wow expedia" src="https://user-images.githubusercontent.com/64215/79433572-dda22300-7fff-11ea-878f-dc2318ba40e3.jpg">
 
 Other times, they are informal gatherings with near zero planning, such as this time in Sitges (Catalonia):
+
 <img height="200" alt="pow-wow sitges" src="https://user-images.githubusercontent.com/64215/79434483-0971d880-8001-11ea-8614-fe548664425b.jpg">
 
 We also run or join other people's working groups, such as [Naver Pinpoint](https://github.com/naver/pinpoint) (well deserved dinner on the left!). This lets us not not only learn from the hosts, but learn from other smart friends they invite such as [Jaana](https://github.com/rakyll) (holding the camera) and [William](https://github.com/autoletics/) (furiously studying here). As you'll notice Karaoke is a trend.
