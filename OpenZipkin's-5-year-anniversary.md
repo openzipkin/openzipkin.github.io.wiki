@@ -30,6 +30,7 @@ We also have deep integrations run by the community. Kafka is not just a traced 
 The core Zipkin team held workshops and pow-wows. Pow-wows are a special meeting, typically at an end user site. We spend long days on technical topics everyone is interested in, and enjoy the time between topics.
 
 For example, Expedia welcomed the core team, and not yet core team like [Daniele](https://github.com/drolando) to a Haystack+Zipkin pow-wow in Delhi:
+
 <img height="200" alt="pow-wow expedia" src="https://user-images.githubusercontent.com/64215/79433572-dda22300-7fff-11ea-878f-dc2318ba40e3.jpg">
 
 Other times, they are informal gatherings near conferences such as this time in Sitges:
