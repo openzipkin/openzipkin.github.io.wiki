@@ -70,6 +70,7 @@ As of version [2.20](https://github.com/openzipkin/zipkin/releases/tag/2.20.0) L
 Below is a real trace from Yelp on the most recent version of Zipkin's new (Lens) UI: 
 <img height="200" alt="Lens" src="https://user-images.githubusercontent.com/193792/79452387-5f865200-7fe8-11ea-82f5-04f438b63974.png">  
 
+
 <img height="200" alt="Lens dependencies" src="https://user-images.githubusercontent.com/193792/79453147-8d1fcb00-7fe9-11ea-8a32-cca632e41fd5.png">
 
 ### Project Updates
