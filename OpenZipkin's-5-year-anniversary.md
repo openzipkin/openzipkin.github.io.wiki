@@ -67,7 +67,7 @@ You can see the formal invitation of Jorg to the core team [here](https://groups
 
 As of version [2.20](https://github.com/openzipkin/zipkin/releases/tag/2.20.0) Lens became the new default UI for Zipkin, replacing the "[classic](https://github.com/openzipkin-attic/zipkin-classic)" UI: 
 
-<img height="200" alt="Lens" src="https://user-images.githubusercontent.com/193792/79451065-36fd5880-7fe6-11ea-9fc0-f7d8efd1c152.png">  
+<img height="200" alt="Lens" src="https://user-images.githubusercontent.com/193792/79452387-5f865200-7fe8-11ea-82f5-04f438b63974.png">  
 
  
 TODO: short description and link to switching to lens as still most don't know this happened!
