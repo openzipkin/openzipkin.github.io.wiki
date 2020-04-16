@@ -77,7 +77,7 @@ TODO: short description and link to switching to lens as still most don't know t
 * [brave](https://github.com/openzipkin/brave/releases/tag/5.11.2) (Java) has new apis for Baggage (request scoped properties)
 * [zipkin](https://github.com/openzipkin/zipkin/releases/tag/2.21.1) has new settings for Trace Archival and Dynamic Elasticsearch credentials
 * [zipkin4net](https://github.com/openzipkin/zipkin4net) added messaging support
-* [zipkin-aws](https://github.com/openzipkin/zipkin-aws) remodeled sdkv2 support into a single span per AWS call
-* [zipkin-js](https://github.com/openzipkin/zipkin-js) dropped support for nodejs 8 and added aws-sqs transport
+* [zipkin-aws](https://github.com/openzipkin/zipkin-aws/releases/tag/0.21.0) remodeled sdkv2 support into a single span per AWS call
+* [zipkin-js](https://github.com/openzipkin/zipkin-js/releases/tag/v0.21.0) dropped support for nodejs 8 and added aws-sqs transport
 * [zipkin-ruby](https://github.com/openzipkin/zipkin-ruby/blob/master/CHANGELOG.md) added messaging support and Faraday 1.x
 
