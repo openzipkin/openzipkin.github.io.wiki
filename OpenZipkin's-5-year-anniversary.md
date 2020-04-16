@@ -65,12 +65,10 @@ You can see the formal invitation of Jorg to the core team [here](https://groups
 
 ### New UI
 
-As of version [2.20](https://github.com/openzipkin/zipkin/releases/tag/2.20.0) Lens became the new default UI for Zipkin, replacing the "[classic](https://github.com/openzipkin-attic/zipkin-classic)" UI: 
+As of version [2.20](https://github.com/openzipkin/zipkin/releases/tag/2.20.0) Lens became the new default UI for Zipkin, replacing the "[classic](https://github.com/openzipkin-attic/zipkin-classic)" UI. We noticed many haven't updated yet, so take a look!
 
+Below is a real trace from Yelp on the most recent version of Zipkin's new (Lens) UI: 
 <img height="200" alt="Lens" src="https://user-images.githubusercontent.com/193792/79452387-5f865200-7fe8-11ea-82f5-04f438b63974.png">  
-
- 
-TODO: short description and link to switching to lens as still most don't know this happened!
 
 ### Project Updates
 
