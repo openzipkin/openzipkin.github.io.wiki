@@ -29,7 +29,7 @@ We also have deep integrations run by the community. Kafka is not just a traced 
 
 Being a community is more than code. We get together with end users and conferences, and we also hold workshops and pow-wows. Pow-wows are a special meeting, typically at an end user site. We spend long days on technical topics everyone is interested in, and enjoy the time between topics.
 
-One fun fact is that Tokyo is the site of the [first Zipkin user group in the world](https://zipkin.connpass.com/). Japan is a center for Zipkin, including LINE, who we often meet with.
+One fun fact is that Tokyo is the site of the [first Zipkin user group in the world](https://zipkin.connpass.com/), led by [Maki-san](https://github.com/making). Japan is a center for Zipkin, including LINE, who we often meet with.
 
 Here's us meeting in Fukuoka along with [Jason from Haystack](https://github.com/bulicekj). A major contributor [Koji](https://github.com/kojilin) from LINE organized this so we have a place to hash out some technical problems face to face.
 
