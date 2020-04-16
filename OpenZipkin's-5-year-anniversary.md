@@ -21,6 +21,8 @@ For the last 5 years, OpenZipkin transformed the server experience: dockerized t
 
 ### New Committer
 
+### New Site docs
+
 ### New UI
 
 TODO: short description and link to switching to lens as still most don't know this happened!
