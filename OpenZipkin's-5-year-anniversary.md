@@ -36,6 +36,11 @@ For example, Expedia welcomed the core team, and not yet core team like [Daniele
 Other times, they are informal gatherings near conferences such as this time in Sitges:
 <img height="200" alt="pow-wow sitges" src="https://user-images.githubusercontent.com/64215/79434483-0971d880-8001-11ea-8614-fe548664425b.jpg">
 
+We also run or join other people's working groups, such as [Naver Pinpoint](https://github.com/naver/pinpoint) (well deserved dinner on the left!). This lets us not not only learn from the hosts, but learn from other smart friends they invite such as [Jaana](https://github.com/rakyll) (holding the camera) and [William](https://github.com/autoletics/) (furiously studying here). As you'll notice Karaoke is a trend.
+
+<img height="200" alt="naver karaoke" src="https://user-images.githubusercontent.com/64215/79437536-e2b5a100-8004-11ea-8418-e9a615abe4d1.jpg">
+<img height="200" alt="naver karaoke" src="https://user-images.githubusercontent.com/64215/79435993-e7795580-8002-11ea-9609-7e89c4460a32.jpg">
+
 You can read more about our pow-wows and workshops [here](https://github.com/openzipkin/openzipkin.github.io/wiki/Workshops).
 
 Beyond face-to-face, we transformed our support model from google groups and 7 accounts on IRC in 2015 to an online community of over 2000 on [Gitter](https://gitter.im/openzipkin/zipkin). Jorg is on constant watch for issues, recently getting us under 200 on our main repo (which has had over 3000 issues to date!). Jorg and Tommy also keep a keen eye on our docs, to help ensure they are readable by those who read docs :D 
