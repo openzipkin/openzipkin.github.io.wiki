@@ -49,9 +49,9 @@ We also run or join other people's working groups, such as [Naver Pinpoint](http
 
 You can read more about our pow-wows and workshops [here](https://github.com/openzipkin/openzipkin.github.io/wiki/Workshops).
 
-Beyond face-to-face, we transformed our support model from google groups and 7 accounts on IRC in 2015 to an online community of over 2000 on [Gitter](https://gitter.im/openzipkin/zipkin). Jorg is on constant watch for issues, recently getting us under 200 on our main repo (which has had over 3000 issues to date!). Jorg and Tommy also keep a keen eye on our docs, to help ensure they are readable by those who read docs :D 
+Beyond face-to-face, these last 5 years transformed our support model from google groups and 7 accounts on IRC in 2015 to an online community of over 2000 on [Gitter](https://gitter.im/openzipkin/zipkin). Jorg is on constant watch for issues, recently getting us under 200 on our main repo (which has had over 3000 issues to date!). Jorg and Tommy also keep a keen eye on our docs, to help ensure they are readable by those who read docs :D 
 
-To sum it up, Zipkin is constantly refreshed by volunteers who support and mentor each other: the site-centric spirit is as real today as when it started 5 years ago.
+To sum it up, Zipkin is constantly refreshed by friends who support and mentor each other: the site-centric spirit is as real today as when it started 5 years ago.
 
 ## What's new this year
 
