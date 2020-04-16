@@ -33,6 +33,19 @@ Created by <span class="author"> jordi</span>, last modified by <span class="edi
 -   <span style="color: rgb(0,0,0);text-decoration: none;">Mid term: Improve tracing of async and background processes</span>
 -   <span style="color: rgb(0,0,0);text-decoration: none;">Long term: Move to use 128 bits Trace IDs so we can be compatible with AWS X-Ray.</span>
 
+### <span style="color: rgb(51,102,255);text-decoration: none;">Current Status (April 2020)</span>
+
+Per [Elasticsearch doc](https://www.elastic.co/guide/en/elasticsearch/plugins/master/cloud-aws-best-practices.html), "Instance Store" is recommended for ES instances so we've switched to [`i3.xlarge.elasticsearch`](https://aws.amazon.com/ec2/instance-types/i3/):
+
+-   Zipkin (version 2.21.0)
+    -   Instance: Running on AWS ECS with 1GB of memory, 2 services
+-   Elasticsearch (version 7.1)
+    -   Instance: i3.xlarge.elasticsearch (950GB) x 3
+    -   Number of shards: 3
+    -   Dedicated master instances: enabled with c4.large.elasticsearch x 3
+-   Retention days: 30 days
+-   Total cost: $1,864/month
+
 ### <span style="color: rgb(51,102,255);text-decoration: none;">Current Status (March 2019)</span>
 
 We have experienced some performance issues, we were able to ingest 200 spans/second with 0.3% being dropped. With 190spans/second the drop rate was 0.2% so we think we were close to the ingestion limit for the following setup (all in AWS terms):
