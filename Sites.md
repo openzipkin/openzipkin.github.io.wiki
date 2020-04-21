@@ -5,7 +5,7 @@ Sites listed here use Zipkin technology in instrumentation, formats or backend. 
 ## Sites
 
   * [Ascend Money (TrueMoney)](Ascend-Money-TrueMoney) is an ASEAN regional FinTech organization. Its tracing team operates from Bangkok.
-  * [European Commission] (European-Commission) The European Commission is the executive branch of the European Union, responsible for proposing legislation, implementing decisions, upholding the EU treaties and managing the day-to-day business of the EU. Its tracing team operates from Brussels.
+  * [European Commission](European-Commission) The European Commission is the executive branch of the European Union, responsible for proposing legislation, implementing decisions, upholding the EU treaties and managing the day-to-day business of the EU. Its tracing team operates from Brussels.
   * [Hotels.com](Hotels.com) is part of the Expedia Group and is a website for booking hotel rooms online. It's tracing team operates from London.
   * [Infostellar (StellarStation)](Infostellar-StellarStation) is a space communications infrastructure firm. Its tracing team operates from Tokyo.
   * [LINE](LINE) is an instant messaging platform. Its tracing team operates from Tokyo.
