@@ -33,7 +33,7 @@ For local root spans (kind=SERVER), the span name is the same as the Pyramid end
 
 ### Site-specific tags
 
-The following are span tags we frequently use in search or aggregation.
+There are some processes that add quite a lot of tags. For example, the monolith adds two dozen tags. In practice, a dozen or less have practical value. The following are span tags we frequently use in search, aggregation or support.
 
 "local root" means it is added once per entry point span (ex span.kind=SERVER) instead of copying to all children of that. This permits request + process constants to be queryable, but with less overhead than copying to all resulting local and CLIENT spans.
 
