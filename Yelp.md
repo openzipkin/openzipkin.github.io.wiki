@@ -24,3 +24,29 @@ We also ingest all our zipkin spans from the regular pipeline in Splunk. That gi
 ## Current status
 
 Our zipkin firehose pipeline ingested more than 1 million spans/second on average as of January 2020. However we still haven't finished instrumenting all of our services as we don't yet have firehose support for PHP and NodeJS one.
+
+### Service name
+
+We use the zipkin service name to represent a Kubernetes deployment. It is coherent with logging (Splunk) and metrics (Prometheus and statsd) as they all source the same host ENV variable. Zipkin data is also ingested into Splunk, so the service name is a primary correlation field in logs. 
+
+### Span name
+
+For local root spans (kind=SERVER), the span name is the same as the Pyramid endpoint. This is not guaranteed fixed cardinality, and there are over a thousand HTTP endpoints.
+
+### Site-specific tags
+
+The following are span tags we frequently use in search or aggregation.
+
+"local root" means it is added once per entry point span (ex span.kind=SERVER) instead of copying to all children of that. This permits request + process constants to be queryable, but with less overhead than copying to all resulting local and CLIENT spans.
+
+| Tag            | Description                  | Details                                                          |
+|----------------|------------------------------|-------------------------------------------------------------|
+| host           | hostname of localEndpoint    | primary aggregation field, local root, sourced from ENV     |
+| region         | AWS region of the pod        | primary aggregation field, local root, sourced from ENV     |
+| version_SHA    | version of the application   | primary aggregation field, local root, sourced from ENV     |
+| request_count  | count of served web requests | local root, first few requests since startup are often slow |
+| query          | MySQL query fingerprint      | helps database team cause of problematic queries in logs    |
+| calling_method | source file and line number  | help in MySQL when an ORM is in use and hides the query     |
+
+
+We don't use Zipkin's auto-complete tag functionality as the indexes would be way too expensive and redundant to indexing already in Splunk.
