@@ -21,9 +21,7 @@ The second pipeline is what we call "zipkin firehose". This pipeline is not samp
 
 We also ingest all our zipkin spans from the regular pipeline in Splunk. That gives us the ability to run complex queries on our zipkin data across multiple requests. It also allows to build smarter dashboards and alerts because now we can use zipkin's dependency tree to understand which service is calling another and so only show relevant errors or metrics.
 
-## Current status
-
-Our zipkin firehose pipeline ingested more than 1 million spans/second on average as of January 2020. However we still haven't finished instrumenting all of our services as we don't yet have firehose support for PHP and NodeJS one.
+## Data Conventions
 
 ### Service name
 
@@ -50,3 +48,7 @@ The following are span tags we frequently use in search or aggregation.
 
 
 We don't use Zipkin's auto-complete tag functionality as the indexes would be way too expensive and redundant to indexing already in Splunk.
+
+## Current status
+
+Our zipkin firehose pipeline ingested more than 1 million spans/second on average as of January 2020. However we still haven't finished instrumenting all of our services as we don't yet have firehose support for PHP and NodeJS one.
