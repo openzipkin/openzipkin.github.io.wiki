@@ -1,8 +1,3 @@
-<span id="title-text"> ZIPKIN : Typeform </span>
-================================================
-
-Created by <span class="author"> José Carlos Chávez</span>, last modified on Oct 18, 2018
-
 ### <span style="color: rgb(51,102,255);text-decoration: none;">Introduction and Scope</span>
 
 -   <span style="color: rgb(0,0,0);text-decoration: none;">At Typeform, we have ~60 engineers on ~10 teams managing ~40 services. ~4 engineer work on distributed tracing.</span>
