@@ -1,3 +1,5 @@
+This design was completed in https://github.com/openzipkin/zipkin/pull/3018
+
 Zipkin only stores traces for 1 week by default. However there are cases where people might want to access them past their expiration date. The most common is adding a link to the trace to an issue / code-review. The idea is that it'll be easier for people to figure out exactly what was the problem being described, however after one week that link will be dead as the trace will be deleted from storage.
 
 The current UI lets you download the trace as JSON and then re-upload it. That works and it's great for sharing a trace with people outside the org, but it's quite annoying when you just want to persist a trace. There are several steps involved as you have to download the JSON, upload it somehow to the system you use to track issues and then all the people that want to see it will need to download the JSON again and upload it back in the zipkin ui. It's not terrible, but there are enough steps that most people I know just end up sharing a screenshot of the useful part of the trace rather than having to do that.
