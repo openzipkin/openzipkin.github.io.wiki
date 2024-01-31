@@ -8,7 +8,6 @@ Sites listed here use Zipkin technology in instrumentation, formats or backend. 
   * [Hotels.com](Hotels.com) is part of the Expedia Group and is a website for booking hotel rooms online. It's tracing team operates from London.
   * [Infostellar (StellarStation)](Infostellar-StellarStation) is a space communications infrastructure firm. Its tracing team operates from Tokyo.
   * [LINE](LINE) is an instant messaging platform. Its tracing team operates from Tokyo.
-  * [Medidata](Medidata) is the largest provider of software for clinical trials.
   * [Netflix](Netflix) is a video streaming service. Its tracing team operates from the Silicon Valley.
   * [SoundCloud](SoundCloud) is the world’s largest music and audio platform. Its tracing team operates from Berlin.
   * [Tyro Payments](Tyro) is an Australian fintech focused on serving small-to-medium enterprises with innovative solutions. Its tracing team operates from Sydney.
